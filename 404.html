@@ -1,89 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <link rel="icon" href="https://cdn.13v.be/">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Error 404 - Page Not Found</title>
-    <style>
-        body {
-            background-color: #000000;
-            color: #fff;
-            font-family: 'Arial', sans-serif;
-            text-align: center;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-        h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-        }
-        p {
-            font-size: 1.2em;
-            margin-top: 0;
-        }
-        a {
-            color: #6fb98f;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>404 · stucom</title>
+<link rel="icon" href="https://cdn.13v.be/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --grey:  #888;
+    --mid:   #1a1a1a;
+    --line:  #252525;
+    --gold:  #EFBF04;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 4rem 1.25rem 3rem;
+  }
+
+  header { text-align: center; margin-bottom: 2.5rem; }
+  #app-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: .14em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  #app-logo:hover { color: var(--gold); }
+
+  .code {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(7rem, 28vw, 12rem);
+    line-height: .9;
+    letter-spacing: .06em;
+    color: var(--white);
+    margin-top: 1.5rem;
+  }
+  .code span { color: var(--gold); }
+  #title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: .06em;
+    margin-top: .6rem;
+  }
+  #message {
+    font-size: .78rem;
+    line-height: 1.6;
+    color: var(--grey);
+    margin-top: .6rem;
+    max-width: 34rem;
+  }
+  #path {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .35rem .7rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: 3px;
+    font-size: .68rem;
+    color: var(--grey);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .home-btn {
+    display: inline-block;
+    margin-top: 1.8rem;
+    padding: .8rem 1.3rem;
+    border: 1px solid var(--white);
+    border-radius: 3px;
+    color: var(--black);
+    background: var(--white);
+    text-decoration: none;
+    font-size: .68rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transition: background .12s, color .12s, transform .12s;
+  }
+  .home-btn:hover { background: var(--black); color: var(--white); transform: translateY(-2px); }
+
+  #suggest {
+    font-size: .6rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin: 3rem 0 1rem;
+    text-align: center;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .8rem;
+    width: 100%;
+    max-width: 920px;
+  }
+  .menu-card {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    background: var(--black);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--card-accent, var(--white));
+    border-radius: 3px;
+    padding: .9rem 1rem;
+    text-decoration: none;
+    color: var(--white);
+    transition: background .12s, border-color .12s, transform .12s;
+  }
+  .menu-card:hover {
+    background: var(--mid);
+    border-color: #444;
+    border-left-color: var(--card-accent, var(--white));
+    transform: translateY(-2px);
+  }
+  .menu-icon { font-size: 1.3rem; }
+  .menu-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: .04em;
+    font-weight: 400;
+  }
+
+  footer {
+    margin-top: 3rem;
+    font-size: .6rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+</style>
 </head>
 <body>
-    <h1 id="title">Error 404 - Page Not Found</h1>
-    <p id="message">Sorry, the page you are looking for seems to be missing.</p>
-    <p id="home-link">Return to the <a href="/">home page</a>.</p>
 
-    <script>
-        const languages = {
-            'en': {
-                title: 'Error 404 - Page Not Found',
-                message: 'Sorry, the page you are looking for seems to be missing.',
-                homeLink: 'Return to the <a href="/">home page</a>.'
-            },
-            'fr': {
-                title: 'Erreur 404 - Page Non Trouvée',
-                message: 'Désolé, la page que vous recherchez semble être manquante.',
-                homeLink: 'Retourner à la <a href="/">page d\'accueil</a>.'
-            },
-            'es': {
-                title: 'Error 404 - Página No Encontrada',
-                message: 'Lo sentimos, la página que estás buscando parece no existir.',
-                homeLink: 'Volver a la <a href="/">página de inicio</a>.'
-            },
-            'nl': {
-                title: 'Fout 404 - Pagina Niet Gevonden',
-                message: 'Sorry, de pagina die u zoekt lijkt niet te bestaan.',
-                homeLink: 'Ga terug naar de <a href="/">startpagina</a>.'
-            },
-            'de': {
-                title: 'Fehler 404 - Seite Nicht Gefunden',
-                message: 'Entschuldigung, die gesuchte Seite scheint nicht zu existieren.',
-                homeLink: 'Zurück zur <a href="/">Startseite</a>.'
-            }
-        };
+<header>
+  <a id="app-logo" href="/">stucom</a>
+  <div class="code">4<span>0</span>4</div>
+  <h1 id="title">Page introuvable</h1>
+  <p id="message">Cette page n'existe pas ou a été déplacée. Vérifie l'adresse, ou repars d'un des outils ci-dessous.</p>
+  <code id="path"></code>
+  <div><a class="home-btn" id="home" href="/">← Retour à l'accueil</a></div>
+</header>
 
-        function setLanguage(lang) {
-            const content = languages[lang] || languages['en'];
-            document.getElementById('title').textContent = content.title;
-            document.getElementById('message').textContent = content.message;
-            document.getElementById('home-link').innerHTML = content.homeLink;
-            document.documentElement.lang = lang;
-        }
+<p id="suggest">Ou ouvre directement</p>
+<nav class="menu-grid">
+  <a class="menu-card" href="/mindmap/" style="--card-accent:#f5f5f0">
+    <span class="menu-icon">🧠</span><h2>MindMap</h2>
+  </a>
+  <a class="menu-card" href="/comb2/examen-blanc/" style="--card-accent:#EFBF04">
+    <span class="menu-icon">🎓</span><h2>Examens Blancs</h2>
+  </a>
+  <a class="menu-card" href="/comb2/droit/fiches.html" style="--card-accent:#0E6E6E">
+    <span class="menu-icon">⚖️</span><h2>Droit &amp; Déontologie</h2>
+  </a>
+  <a class="menu-card" href="/money-clicker/" style="--card-accent:#EFBF04">
+    <span class="menu-icon">💰</span><h2>Compte Monnaie</h2>
+  </a>
+</nav>
 
-        function detectLanguage() {
-            const userLang = navigator.language || navigator.userLanguage;
-            const shortLang = userLang.split('-')[0];
-            return languages[shortLang] ? shortLang : 'en';
-        }
+<footer>stucom · erreur 404</footer>
 
-        setLanguage(detectLanguage());
-    </script>
+<script>
+  (function () {
+    var path = document.getElementById('path');
+    var p = location.pathname + location.search;
+    if (p && !/\/404\.html$/.test(location.pathname)) { path.textContent = p; } else { path.remove(); }
+
+    var t = {
+      en: ['Page not found', "This page doesn't exist or has been moved. Check the address, or start again from one of the tools below.", '← Back to home', 'Or jump straight to', 'stucom · error 404'],
+      nl: ['Pagina niet gevonden', 'Deze pagina bestaat niet of is verplaatst. Controleer het adres, of begin opnieuw bij een van de tools hieronder.', '← Terug naar home', 'Of open meteen', 'stucom · fout 404'],
+      es: ['Página no encontrada', 'Esta página no existe o se ha movido. Revisa la dirección o vuelve a empezar desde una de las herramientas.', '← Volver al inicio', 'O abre directamente', 'stucom · error 404'],
+      de: ['Seite nicht gefunden', 'Diese Seite existiert nicht oder wurde verschoben. Prüfe die Adresse oder starte mit einem der Tools unten.', '← Zur Startseite', 'Oder direkt öffnen', 'stucom · Fehler 404']
+    };
+    var lang = ((navigator.language || 'fr').split('-')[0] || 'fr').toLowerCase();
+    var c = t[lang];
+    if (!c) return;
+    document.documentElement.lang = lang;
+    document.getElementById('title').textContent = c[0];
+    document.getElementById('message').textContent = c[1];
+    document.getElementById('home').textContent = c[2];
+    document.getElementById('suggest').textContent = c[3];
+    document.querySelector('footer').textContent = c[4];
+  })();
+</script>
 </body>
 </html>
