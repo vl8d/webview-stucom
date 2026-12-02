@@ -20,6 +20,20 @@
   to = "/mindmap/"
   status = 301
 
+# Compte Monnaie a déménagé sur applor (app.lorent.co). Redirection permanente
+# pour les favoris ; la note côté applor est dans SETUP.md §6.
+[[redirects]]
+  from = "/money-clicker"
+  to = "https://app.lorent.co/money-clicker/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/money-clicker/*"
+  to = "https://app.lorent.co/money-clicker/"
+  status = 301
+  force = true
+
 # Page 404 du site, avec un vrai statut 404 (et non un 200 sur du HTML
 # d'erreur, qui casse silencieusement les <script src> manquants).
 [[redirects]]

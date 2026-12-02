@@ -15,5 +15,12 @@
     "404": {
       "rewrite": "/404.html"
     }
-  }
+  },
+  "routes": [
+    {
+      "route": "/money-clicker/*",
+      "redirect": "https://app.lorent.co/money-clicker/",
+      "statusCode": 301
+    }
+  ]
 }
