@@ -94,48 +94,6 @@
   }
   .home-btn:hover { background: var(--black); color: var(--white); transform: translateY(-2px); }
 
-  #suggest {
-    font-size: .6rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--grey);
-    margin: 3rem 0 1rem;
-    text-align: center;
-  }
-  .menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: .8rem;
-    width: 100%;
-    max-width: 920px;
-  }
-  .menu-card {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    background: var(--black);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--card-accent, var(--white));
-    border-radius: 3px;
-    padding: .9rem 1rem;
-    text-decoration: none;
-    color: var(--white);
-    transition: background .12s, border-color .12s, transform .12s;
-  }
-  .menu-card:hover {
-    background: var(--mid);
-    border-color: #444;
-    border-left-color: var(--card-accent, var(--white));
-    transform: translateY(-2px);
-  }
-  .menu-icon { font-size: 1.3rem; }
-  .menu-card h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.15rem;
-    letter-spacing: .04em;
-    font-weight: 400;
-  }
-
   footer {
     margin-top: 3rem;
     font-size: .6rem;
@@ -151,26 +109,10 @@
   <a id="app-logo" href="/">stucom</a>
   <div class="code">4<span>0</span>4</div>
   <h1 id="title">Page introuvable</h1>
-  <p id="message">Cette page n'existe pas ou a été déplacée. Vérifie l'adresse, ou repars d'un des outils ci-dessous.</p>
+  <p id="message">Cette page n'existe pas ou a été déplacée. Vérifie l'adresse ou reviens à l'accueil.</p>
   <code id="path"></code>
   <div><a class="home-btn" id="home" href="/">← Retour à l'accueil</a></div>
 </header>
-
-<p id="suggest">Ou ouvre directement</p>
-<nav class="menu-grid">
-  <a class="menu-card" href="/mindmap/" style="--card-accent:#f5f5f0">
-    <span class="menu-icon">🧠</span><h2>MindMap</h2>
-  </a>
-  <a class="menu-card" href="/comb2/examen-blanc/" style="--card-accent:#EFBF04">
-    <span class="menu-icon">🎓</span><h2>Examens Blancs</h2>
-  </a>
-  <a class="menu-card" href="/comb2/droit/fiches.html" style="--card-accent:#0E6E6E">
-    <span class="menu-icon">⚖️</span><h2>Droit &amp; Déontologie</h2>
-  </a>
-  <a class="menu-card" href="/money-clicker/" style="--card-accent:#EFBF04">
-    <span class="menu-icon">💰</span><h2>Compte Monnaie</h2>
-  </a>
-</nav>
 
 <footer>stucom · erreur 404</footer>
 
@@ -181,10 +123,10 @@
     if (p && !/\/404\.html$/.test(location.pathname)) { path.textContent = p; } else { path.remove(); }
 
     var t = {
-      en: ['Page not found', "This page doesn't exist or has been moved. Check the address, or start again from one of the tools below.", '← Back to home', 'Or jump straight to', 'stucom · error 404'],
-      nl: ['Pagina niet gevonden', 'Deze pagina bestaat niet of is verplaatst. Controleer het adres, of begin opnieuw bij een van de tools hieronder.', '← Terug naar home', 'Of open meteen', 'stucom · fout 404'],
-      es: ['Página no encontrada', 'Esta página no existe o se ha movido. Revisa la dirección o vuelve a empezar desde una de las herramientas.', '← Volver al inicio', 'O abre directamente', 'stucom · error 404'],
-      de: ['Seite nicht gefunden', 'Diese Seite existiert nicht oder wurde verschoben. Prüfe die Adresse oder starte mit einem der Tools unten.', '← Zur Startseite', 'Oder direkt öffnen', 'stucom · Fehler 404']
+      en: ['Page not found', "This page doesn't exist or has been moved. Check the address or go back home.", '← Back to home', 'stucom · error 404'],
+      nl: ['Pagina niet gevonden', 'Deze pagina bestaat niet of is verplaatst. Controleer het adres of ga terug naar home.', '← Terug naar home', 'stucom · fout 404'],
+      es: ['Página no encontrada', 'Esta página no existe o se ha movido. Revisa la dirección o vuelve al inicio.', '← Volver al inicio', 'stucom · error 404'],
+      de: ['Seite nicht gefunden', 'Diese Seite existiert nicht oder wurde verschoben. Prüfe die Adresse oder kehre zur Startseite zurück.', '← Zur Startseite', 'stucom · Fehler 404']
     };
     var lang = ((navigator.language || 'fr').split('-')[0] || 'fr').toLowerCase();
     var c = t[lang];
@@ -193,8 +135,7 @@
     document.getElementById('title').textContent = c[0];
     document.getElementById('message').textContent = c[1];
     document.getElementById('home').textContent = c[2];
-    document.getElementById('suggest').textContent = c[3];
-    document.querySelector('footer').textContent = c[4];
+    document.querySelector('footer').textContent = c[3];
   })();
 </script>
 </body>

@@ -20,11 +20,6 @@
   to = "/mindmap/"
   status = 301
 
-[[redirects]]
-  from = "/money-clicker"
-  to = "/money-clicker/"
-  status = 301
-
 # Page 404 du site, avec un vrai statut 404 (et non un 200 sur du HTML
 # d'erreur, qui casse silencieusement les <script src> manquants).
 [[redirects]]
