@@ -1,12 +1,14 @@
 /* ============================================================
-   notes-link — lien de téléchargement temporaire pour /notes/
+   notes-link — lien de téléchargement temporaire pour /bacN/notes/
    Fonction gérée par Azure Static Web Apps : GET /api/notes-link?f=FICHIER
    -----------------------------------------------------------
    1. Vérifie le jeton Firebase (projet stucom-mindmap) envoyé par la page
       dans l'en-tête X-Firebase-Token (Azure SWA peut réécrire Authorization).
    2. N'accepte que les adresses @student.isfsc.be.
-   3. N'accepte que des noms au format BAC1_cours_type_auteur.pdf|zip, rangés
-      sous isfsc/comb1/notes/ dans le Space (objets privés).
+   3. N'accepte que des noms au format BACn_cours_type_auteur.pdf|zip.
+      L'année (BACn) choisit le dossier privé sur le Space (YEAR_PREFIX) :
+      ajouter un quadri = uploader + compléter le manifeste ; ajouter une
+      année = une ligne dans YEAR_PREFIX.
    4. Renvoie une URL signée (SigV4) valable 5 minutes.
 
    Variables d'environnement (portail Azure > Static Web App > Environment variables) :
@@ -23,8 +25,11 @@ const ALLOWED_DOMAIN = '@student.isfsc.be';
 const CERTS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 const LINK_TTL = 300;
 
-const KEY_PREFIX = 'isfsc/comb1/notes/';
-const FILE_PATTERN = /^BAC1_[a-z0-9-]+_[a-z0-9-]+_[a-z0-9-]+\.(pdf|zip)$/;
+const YEAR_PREFIX = {
+    BAC1: 'isfsc/comb1/notes/',
+    BAC2: 'isfsc/comb2/notes/'
+};
+const FILE_PATTERN = /^(BAC[1-5])_[a-z0-9-]+_[a-z0-9-]+_[a-z0-9-]+\.(pdf|zip)$/;
 
 let certCache = { certs: null, expires: 0 };
 
@@ -116,7 +121,9 @@ const json = (status, body) => ({
 
 async function handle(req) {
     const file = (req.query && req.query.f) || '';
-    if (!FILE_PATTERN.test(file)) return json(404, { error: 'fichier inconnu' });
+    const match = FILE_PATTERN.exec(file);
+    const prefix = match && YEAR_PREFIX[match[1]];
+    if (!prefix) return json(404, { error: 'fichier inconnu' });
 
     const token = (req.headers && req.headers['x-firebase-token']) || '';
     let user = null;
@@ -134,7 +141,7 @@ async function handle(req) {
     const url = presign({
         bucket: process.env.DO_SPACES_BUCKET || 'trzcontent',
         region: process.env.DO_SPACES_REGION || 'ams3',
-        key: KEY_PREFIX + file,
+        key: prefix + file,
         accessKey: DO_SPACES_KEY,
         secret: DO_SPACES_SECRET,
         expires: LINK_TTL

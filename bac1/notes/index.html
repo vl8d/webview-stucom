@@ -55,8 +55,14 @@
   }
   input[type=search]:focus { outline: none; border-color: #555; }
 
+  h2.quadri {
+    font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+    font-size: 1.9rem; letter-spacing: .08em; color: var(--grey);
+    margin: 2.4rem 0 1.2rem;
+  }
+  h2.quadri:first-child { margin-top: 0; }
   section.course { margin-bottom: 2rem; }
-  section.course h2 {
+  section.course h3 {
     font-family: 'Bebas Neue', sans-serif; font-weight: 400;
     font-size: 1.35rem; letter-spacing: .05em;
     border-left: 3px solid var(--accent); padding-left: .6rem; margin-bottom: .6rem;
@@ -101,7 +107,7 @@
 
 <header>
   <a class="back" href="/">← stucom</a>
-  <h1>Notes BAC1 · Q1</h1>
+  <h1>Notes BAC1</h1>
   <p class="sub">Notes de cours, synthèses et supports partagés entre étudiants. Réservé aux comptes @student.isfsc.be, pour usage personnel : merci de ne pas les republier ailleurs.</p>
 </header>
 
@@ -124,7 +130,7 @@
     <span>Connecté : <span id="userEmail"></span></span>
     <button id="logoutBtn">Se déconnecter</button>
   </div>
-  <input type="search" id="search" placeholder="Filtrer (cours, type, auteur…)" autocomplete="off">
+  <input type="search" id="search" placeholder="Filtrer (quadri, cours, type, auteur…)" autocomplete="off">
   <div id="courses"></div>
   <p class="err" id="dlError"></p>
 </div>
@@ -135,7 +141,7 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-<script src="/comb2/assets/auth.js"></script>
+<script src="/assets/auth.js"></script>
 <script>
 (function () {
   'use strict';
@@ -155,13 +161,15 @@
     const q = (filter || '').trim().toLowerCase();
     const root = $('courses');
     root.textContent = '';
-    manifest.courses.forEach(course => {
+    manifest.quadris.forEach(quadri => {
+    const block = [];
+    quadri.courses.forEach(course => {
       const files = course.files.filter(f =>
-        !q || (course.name + ' ' + f.type + ' ' + f.author + ' ' + f.file).toLowerCase().includes(q));
+        !q || (quadri.name + ' ' + course.name + ' ' + f.type + ' ' + f.author + ' ' + f.file).toLowerCase().includes(q));
       if (!files.length) return;
       const sec = document.createElement('section');
       sec.className = 'course';
-      const h = document.createElement('h2');
+      const h = document.createElement('h3');
       h.textContent = course.name;
       const ul = document.createElement('ul');
       ul.className = 'files';
@@ -185,7 +193,14 @@
         ul.append(li);
       });
       sec.append(h, ul);
-      root.append(sec);
+      block.push(sec);
+    });
+    if (block.length) {
+      const hq = document.createElement('h2');
+      hq.className = 'quadri';
+      hq.textContent = quadri.name;
+      root.append(hq, ...block);
+    }
     });
     if (!root.children.length) root.textContent = 'Aucun fichier ne correspond.';
   }
@@ -226,7 +241,7 @@
   $('switchBtn').addEventListener('click', () => AuthGate.signOut());
   $('search').addEventListener('input', e => render(e.target.value));
 
-  const manifestReady = fetch('/notes/bac1-q1.json').then(r => r.json()).then(m => { manifest = m; });
+  const manifestReady = fetch('/bac1/notes/manifest.json', { cache: 'no-cache' }).then(r => r.json()).then(m => { manifest = m; });
 
   AuthGate.onReady(async user => {
     if (!user) return show('login');
