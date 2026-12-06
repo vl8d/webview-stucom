@@ -6,7 +6,7 @@
       dans l'en-tête X-Firebase-Token (Azure SWA peut réécrire Authorization).
    2. N'accepte que les adresses @student.isfsc.be.
    3. N'accepte que des noms au format BAC1_cours_type_auteur.pdf|zip, rangés
-      sous isfsc/notes/bac1-q1/ dans le Space (objets privés).
+      sous isfsc/comb1/notes/ dans le Space (objets privés).
    4. Renvoie une URL signée (SigV4) valable 5 minutes.
 
    Variables d'environnement (portail Azure > Static Web App > Environment variables) :
@@ -23,7 +23,7 @@ const ALLOWED_DOMAIN = '@student.isfsc.be';
 const CERTS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
 const LINK_TTL = 300;
 
-const KEY_PREFIX = 'isfsc/notes/bac1-q1/';
+const KEY_PREFIX = 'isfsc/comb1/notes/';
 const FILE_PATTERN = /^BAC1_[a-z0-9-]+_[a-z0-9-]+_[a-z0-9-]+\.(pdf|zip)$/;
 
 let certCache = { certs: null, expires: 0 };
