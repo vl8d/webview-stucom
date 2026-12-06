@@ -189,6 +189,10 @@
         const btn = document.createElement('button');
         btn.textContent = 'Ouvrir';
         btn.addEventListener('click', () => openFile(f, btn));
+        // Précharge le lien dès que la souris arrive sur la ligne ou au toucher.
+        li.addEventListener('pointerenter', () => prefetch(f));
+        btn.addEventListener('focus', () => prefetch(f));
+        btn.addEventListener('touchstart', () => prefetch(f), { passive: true });
         li.append(info, size, btn);
         ul.append(li);
       });
@@ -205,20 +209,57 @@
     if (!root.children.length) root.textContent = 'Aucun fichier ne correspond.';
   }
 
-  async function openFile(f, btn) {
-    $('dlError').textContent = '';
-    // Fenêtre ouverte tout de suite (clic utilisateur) pour éviter le bloqueur de popups.
-    const win = window.open('', '_blank');
-    btn.disabled = true;
-    try {
+  // Liens signés gardés 12 min (ils sont valables 15 min côté serveur).
+  const LINK_CACHE_MS = 12 * 60 * 1000;
+  const links = new Map();
+
+  function getLink(f) {
+    const id = f.key || f.file;
+    const hit = links.get(id);
+    if (hit && (hit.pending || hit.exp > Date.now())) return hit.pending || Promise.resolve(hit.url);
+    const pending = (async () => {
       const token = await AuthGate.getAuth().currentUser.getIdToken();
       const param = f.key ? 'k=' + encodeURIComponent(f.key) : 'f=' + encodeURIComponent(f.file);
-      const res = await fetch('/api/notes-link?' + param, {
-        headers: { 'X-Firebase-Token': token }
-      });
+      const res = await fetch('/api/notes-link?' + param, { headers: { 'X-Firebase-Token': token } });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.url) throw new Error(data.error || 'erreur ' + res.status);
-      if (win) win.location.href = data.url; else window.location.href = data.url;
+      links.set(id, { url: data.url, exp: Date.now() + LINK_CACHE_MS });
+      return data.url;
+    })();
+    links.set(id, { pending });
+    pending.catch(() => links.delete(id));
+    return pending;
+  }
+
+  function prefetch(f) {
+    getLink(f).catch(() => {});
+  }
+
+  function cachedLink(f) {
+    const hit = links.get(f.key || f.file);
+    return hit && hit.url && hit.exp > Date.now() ? hit.url : null;
+  }
+
+  const LOADING_PAGE = '<!DOCTYPE html><meta charset="utf-8"><title>Ouverture…</title>' +
+    '<body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;' +
+    'background:#0a0a0a;color:#888;font:13px monospace">Ouverture du fichier…</body>';
+
+  async function openFile(f, btn) {
+    $('dlError').textContent = '';
+    const ready = cachedLink(f);
+    if (ready) {
+      // Lien déjà prêt (préchargé au survol) : ouverture directe.
+      if (!window.open(ready, '_blank')) window.location.href = ready;
+      return;
+    }
+    // Sinon : onglet ouvert tout de suite (évite le bloqueur de popups) avec un
+    // message d'attente, puis redirigé dès que le lien signé arrive.
+    const win = window.open('', '_blank');
+    if (win) { try { win.document.write(LOADING_PAGE); win.document.close(); } catch (e) {} }
+    btn.disabled = true;
+    try {
+      const url = await getLink(f);
+      if (win) win.location.href = url; else window.location.href = url;
     } catch (e) {
       if (win) win.close();
       $('dlError').textContent = 'Impossible d\'ouvrir le fichier : ' + e.message;
@@ -226,6 +267,7 @@
       btn.disabled = false;
     }
   }
+
 
   function wire(id, fn) {
     $(id).addEventListener('click', () => {
@@ -252,6 +294,8 @@
       return show('denied');
     }
     $('userEmail').textContent = user.email;
+    // Réveille la fonction Azure pendant que la liste s'affiche.
+    fetch('/api/notes-link?warm=1').catch(() => {});
     await manifestReady;
     render($('search').value);
     show('content');

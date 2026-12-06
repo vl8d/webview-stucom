@@ -11,7 +11,9 @@
       L'année (BACn) choisit le dossier privé sur le Space (YEAR_PREFIX) :
       ajouter un quadri = uploader + compléter le manifeste ; ajouter une
       année = une ligne dans YEAR_PREFIX.
-   4. Renvoie une URL signée (SigV4) valable 5 minutes.
+   4. Renvoie une URL signée (SigV4) valable 15 minutes.
+   ?warm=1 : réveille la fonction (démarrage à froid) et précharge les
+   certificats Google, sans rien signer.
 
    Variables d'environnement (portail Azure > Static Web App > Environment variables) :
      DO_SPACES_KEY, DO_SPACES_SECRET   clé d'accès Spaces (lecture seule suffit)
@@ -25,7 +27,7 @@ const crypto = require('crypto');
 const PROJECT_ID = 'stucom-mindmap';
 const ALLOWED_DOMAIN = '@student.isfsc.be';
 const CERTS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
-const LINK_TTL = 300;
+const LINK_TTL = 900;
 
 const YEAR_PREFIX = {
     BAC1: 'isfsc/comb1/notes/',
@@ -127,6 +129,10 @@ const json = (status, body) => ({
 
 async function handle(req) {
     const q = req.query || {};
+    if (q.warm) {
+        await getCerts().catch(() => {});
+        return json(200, { ok: true });
+    }
     let key = null;
     if (q.k) {
         if (EXTRA_KEY_PATTERNS.some(re => re.test(q.k))) key = q.k;
