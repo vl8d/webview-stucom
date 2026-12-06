@@ -79,11 +79,6 @@
       "statusCode": 301
     },
     {
-      "route": "/comb2/ecriture-digitale/exam",
-      "redirect": "/bac2/ecriture-digitale/exam/",
-      "statusCode": 301
-    },
-    {
       "route": "/comb2/examen-blanc/index.html",
       "redirect": "/bac2/examen-blanc/index.html",
       "statusCode": 301
@@ -94,22 +89,12 @@
       "statusCode": 301
     },
     {
-      "route": "/comb2/examen-blanc",
-      "redirect": "/bac2/examen-blanc/",
-      "statusCode": 301
-    },
-    {
       "route": "/comb2/examen-blanc/institutions-politiques-publiques/index.html",
       "redirect": "/bac2/examen-blanc/institutions-politiques-publiques/index.html",
       "statusCode": 301
     },
     {
       "route": "/comb2/examen-blanc/institutions-politiques-publiques/",
-      "redirect": "/bac2/examen-blanc/institutions-politiques-publiques/",
-      "statusCode": 301
-    },
-    {
-      "route": "/comb2/examen-blanc/institutions-politiques-publiques",
       "redirect": "/bac2/examen-blanc/institutions-politiques-publiques/",
       "statusCode": 301
     },
@@ -129,22 +114,12 @@
       "statusCode": 301
     },
     {
-      "route": "/comb2/examen-blanc/philosophie-medias-communication",
-      "redirect": "/bac2/examen-blanc/philosophie-medias-communication/",
-      "statusCode": 301
-    },
-    {
       "route": "/comb2/examen-blanc/vocabulaire-neerlandais/flashcards/index.html",
       "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/flashcards/index.html",
       "statusCode": 301
     },
     {
       "route": "/comb2/examen-blanc/vocabulaire-neerlandais/flashcards/",
-      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/flashcards/",
-      "statusCode": 301
-    },
-    {
-      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/flashcards",
       "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/flashcards/",
       "statusCode": 301
     },
@@ -159,11 +134,6 @@
       "statusCode": 301
     },
     {
-      "route": "/comb2/examen-blanc/vocabulaire-neerlandais",
-      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/",
-      "statusCode": 301
-    },
-    {
       "route": "/comb2/examen-blanc/vocabulaire-neerlandais/quiz/index.html",
       "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/quiz/index.html",
       "statusCode": 301
@@ -174,17 +144,7 @@
       "statusCode": 301
     },
     {
-      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/quiz",
-      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/quiz/",
-      "statusCode": 301
-    },
-    {
       "route": "/notes/",
-      "redirect": "/bac1/notes/",
-      "statusCode": 301
-    },
-    {
-      "route": "/notes",
       "redirect": "/bac1/notes/",
       "statusCode": 301
     },
@@ -200,11 +160,6 @@
     },
     {
       "route": "/comb2/",
-      "redirect": "/",
-      "statusCode": 301
-    },
-    {
-      "route": "/comb2",
       "redirect": "/",
       "statusCode": 301
     },
