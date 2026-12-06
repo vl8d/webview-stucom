@@ -1,0 +1,6 @@
+{
+  "name": "stucom-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fonctions Azure Static Web Apps de webview.stucom.tech (aucune dépendance)"
+}

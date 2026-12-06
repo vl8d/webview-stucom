@@ -3,6 +3,7 @@
   "navigationFallback": {
     "rewrite": "/404.html",
     "exclude": [
+      "/api/*",
       "/images/*",
       "/css/*",
       "/*.{js,css,json,map}",
@@ -22,5 +23,8 @@
       "redirect": "https://app.lorent.co/money-clicker/",
       "statusCode": 301
     }
-  ]
+  ],
+  "platform": {
+    "apiRuntime": "node:20"
+  }
 }

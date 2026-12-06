@@ -1,0 +1,210 @@
+{
+ "title": "BAC1 · Q1",
+ "prefix": "isfsc/notes/bac1-q1/",
+ "courses": [
+  {
+   "name": "Théories de la communication",
+   "files": [
+    {
+     "file": "BAC1_theo_notes-de-cours_vlad.pdf",
+     "type": "Notes de cours",
+     "author": "vlad",
+     "size": 1579960
+    },
+    {
+     "file": "BAC1_theo_slides-cours_murhula.pdf",
+     "type": "Slides du cours",
+     "author": "murhula",
+     "size": 3152000
+    },
+    {
+     "file": "BAC1_theo_syllabus_murhula.pdf",
+     "type": "Syllabus",
+     "author": "murhula",
+     "size": 2145020
+    },
+    {
+     "file": "BAC1_theo_synthese-manuscrite_lea.pdf",
+     "type": "Synthèse manuscrite",
+     "author": "lea",
+     "size": 12785979
+    },
+    {
+     "file": "BAC1_theo_synthese_242110.pdf",
+     "type": "Synthèse",
+     "author": "242110",
+     "size": 641293
+    },
+    {
+     "file": "BAC1_theo_synthese_eva.pdf",
+     "type": "Synthèse",
+     "author": "eva",
+     "size": 450818
+    }
+   ]
+  },
+  {
+   "name": "Stratégies de la communication",
+   "files": [
+    {
+     "file": "BAC1_strat_matiere-examen_inconnu.pdf",
+     "type": "Matière d'examen",
+     "author": "inconnu",
+     "size": 37891
+    },
+    {
+     "file": "BAC1_strat_notes-de-cours_vlad.pdf",
+     "type": "Notes de cours",
+     "author": "vlad",
+     "size": 10266181
+    },
+    {
+     "file": "BAC1_strat_notes-de-cours_zelie.pdf",
+     "type": "Notes de cours",
+     "author": "zelie",
+     "size": 1548153
+    },
+    {
+     "file": "BAC1_strat_questions-reponses_242034.pdf",
+     "type": "Questions-réponses",
+     "author": "242034",
+     "size": 362284
+    },
+    {
+     "file": "BAC1_strat_slides-cours_prof.pdf",
+     "type": "Slides du cours",
+     "author": "prof",
+     "size": 41016918
+    },
+    {
+     "file": "BAC1_strat_synthese_242034.pdf",
+     "type": "Synthèse",
+     "author": "242034",
+     "size": 614823
+    },
+    {
+     "file": "BAC1_strat_synthese_fomogrl.pdf",
+     "type": "Synthèse",
+     "author": "fomogrl",
+     "size": 17558077
+    },
+    {
+     "file": "BAC1_strat_synthese_layla.pdf",
+     "type": "Synthèse",
+     "author": "layla",
+     "size": 1255740
+    }
+   ]
+  },
+  {
+   "name": "Sociologie",
+   "files": [
+    {
+     "file": "BAC1_socio_notes-de-cours_jules.pdf",
+     "type": "Notes de cours",
+     "author": "jules",
+     "size": 4062440
+    },
+    {
+     "file": "BAC1_socio_notes-manuscrites_eva.pdf",
+     "type": "Notes manuscrites",
+     "author": "eva",
+     "size": 8097214
+    },
+    {
+     "file": "BAC1_socio_synthese_jules.pdf",
+     "type": "Synthèse",
+     "author": "jules",
+     "size": 4244663
+    },
+    {
+     "file": "BAC1_socio_textes-annotes_inconnu.pdf",
+     "type": "Textes annotés",
+     "author": "inconnu",
+     "size": 7237047
+    }
+   ]
+  },
+  {
+   "name": "Psychologie et communication",
+   "files": [
+    {
+     "file": "BAC1_psycho_definitions_inconnu.pdf",
+     "type": "Définitions",
+     "author": "inconnu",
+     "size": 73616
+    },
+    {
+     "file": "BAC1_psycho_notes-syllabus_inconnu.pdf",
+     "type": "Notes du syllabus",
+     "author": "inconnu",
+     "size": 6134048
+    },
+    {
+     "file": "BAC1_psycho_questions-examen_inconnu.pdf",
+     "type": "Questions d'examen",
+     "author": "inconnu",
+     "size": 28986
+    }
+   ]
+  },
+  {
+   "name": "Histoire des arts contemporains et du design",
+   "files": [
+    {
+     "file": "BAC1_art_chronologie_vlad.pdf",
+     "type": "Chronologie",
+     "author": "vlad",
+     "size": 95377
+    },
+    {
+     "file": "BAC1_art_definitions-courants_vlad.pdf",
+     "type": "Définitions des courants",
+     "author": "vlad",
+     "size": 140895
+    },
+    {
+     "file": "BAC1_art_fiches-courants_vlad.pdf",
+     "type": "Fiches des courants",
+     "author": "vlad",
+     "size": 142458
+    },
+    {
+     "file": "BAC1_art_reference-biblio_macval.pdf",
+     "type": "Référence bibliographique",
+     "author": "macval",
+     "size": 25050
+    },
+    {
+     "file": "BAC1_art_synthese_axel.pdf",
+     "type": "Synthèse",
+     "author": "axel",
+     "size": 142440
+    },
+    {
+     "file": "BAC1_art_synthese_edlias.pdf",
+     "type": "Synthèse",
+     "author": "edlias",
+     "size": 215244
+    }
+   ]
+  },
+  {
+   "name": "Communication interpersonnelle",
+   "files": [
+    {
+     "file": "BAC1_interperso_correctif-examen-2024_gany.pdf",
+     "type": "Correctif d'examen 2024",
+     "author": "gany",
+     "size": 155405
+    },
+    {
+     "file": "BAC1_interperso_definitions_inconnu.pdf",
+     "type": "Définitions",
+     "author": "inconnu",
+     "size": 92371
+    }
+   ]
+  }
+ ]
+}
