@@ -29,7 +29,7 @@
     padding: 4rem 1.25rem 3rem;
   }
 
-  header { text-align: center; margin-bottom: 3rem; }
+  header { text-align: center; margin-bottom: 2.6rem; }
   #app-logo {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 3rem;
@@ -42,6 +42,26 @@
     letter-spacing: .12em;
     text-transform: uppercase;
     margin-top: .4rem;
+  }
+
+  .years { width: 100%; max-width: 920px; }
+  .year { margin-bottom: 2.6rem; }
+  .year-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    letter-spacing: .14em;
+    color: var(--grey);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .5rem;
+    margin-bottom: 1.1rem;
+  }
+  .menu-card { position: relative; }
+  .menu-tag {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    font-size: .58rem; letter-spacing: .12em;
+    color: var(--grey); border: 1px solid var(--line); border-radius: 2px;
+    padding: .15rem .4rem;
   }
 
   .menu-grid {
@@ -70,7 +90,7 @@
     transform: translateY(-2px);
   }
   .menu-icon { font-size: 1.9rem; display: block; margin-bottom: .8rem; }
-  .menu-card h2 {
+  .menu-card h3 {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 1.4rem;
     letter-spacing: .04em;
@@ -106,36 +126,53 @@
   <div id="app-sub">Choisis ton outil</div>
 </header>
 
-<nav class="menu-grid">
-  <a class="menu-card" href="/mindmap/" style="--card-accent:#f5f5f0">
-    <span class="menu-icon">🧠</span>
-    <h2>MindMap</h2>
-    <p>Construis et organise tes idées sous forme de cartes mentales, exportables en PDF.</p>
-    <span class="menu-cta">Ouvrir →</span>
-  </a>
+<main class="years">
 
-  <a class="menu-card" href="/comb2/examen-blanc/" style="--card-accent:#EFBF04">
-    <span class="menu-icon">🎓</span>
-    <h2>Examens Blancs</h2>
-    <p>Entraîne-toi avec des quiz interactifs par cours, en 5 niveaux de difficulté.</p>
-    <span class="menu-cta">Ouvrir →</span>
-  </a>
+<section class="year" id="bac1">
+  <h2 class="year-title">BAC 1</h2>
+  <nav class="menu-grid">
+    <a class="menu-card" href="/bac1/notes/" style="--card-accent:#7FB8E6">
+      <span class="menu-icon">📚</span>
+      <span class="menu-tag">Q1</span>
+      <h3>Notes de cours</h3>
+      <p>Notes, synthèses et supports du Q1, classés par cours. Accès avec ton compte ISFSC.</p>
+      <span class="menu-cta">Ouvrir →</span>
+    </a>
+  </nav>
+</section>
 
-  <a class="menu-card" href="/comb2/droit/fiches.html" style="--card-accent:#0E6E6E">
-    <span class="menu-icon">⚖️</span>
-    <h2>Droit &amp; Déontologie</h2>
-    <p>Fiches de révision par thème et par cas pour le cours de droit de l'information.</p>
-    <span class="menu-cta">Ouvrir →</span>
-  </a>
+<section class="year" id="bac2">
+  <h2 class="year-title">BAC 2</h2>
+  <nav class="menu-grid">
+    <a class="menu-card" href="/bac2/examen-blanc/" style="--card-accent:#EFBF04">
+      <span class="menu-icon">🎓</span>
+      <h3>Examens blancs</h3>
+      <p>Quiz interactifs par cours (institutions politiques, philosophie, néerlandais), en 5 niveaux de difficulté.</p>
+      <span class="menu-cta">Ouvrir →</span>
+    </a>
+    <a class="menu-card" href="/bac2/droit/fiches.html" style="--card-accent:#0E6E6E">
+      <span class="menu-icon">⚖️</span>
+      <span class="menu-tag">Q2</span>
+      <h3>Droit &amp; Déontologie</h3>
+      <p>Fiches de révision par thème et par cas pour le cours de droit de l'information.</p>
+      <span class="menu-cta">Ouvrir →</span>
+    </a>
+  </nav>
+</section>
 
-  <a class="menu-card" href="/notes/" style="--card-accent:#7FB8E6">
-    <span class="menu-icon">📚</span>
-    <h2>Notes BAC1</h2>
-    <p>Notes de cours et synthèses du Q1, classées par cours. Accès avec ton compte ISFSC.</p>
-    <span class="menu-cta">Ouvrir →</span>
-  </a>
+<section class="year" id="outils">
+  <h2 class="year-title">Outils</h2>
+  <nav class="menu-grid">
+    <a class="menu-card" href="/mindmap/" style="--card-accent:#f5f5f0">
+      <span class="menu-icon">🧠</span>
+      <h3>MindMap</h3>
+      <p>Construis et organise tes idées sous forme de cartes mentales, exportables en PDF.</p>
+      <span class="menu-cta">Ouvrir →</span>
+    </a>
+  </nav>
+</section>
 
-</nav>
+</main>
 
 <footer>stucom · webview</footer>
 

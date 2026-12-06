@@ -19,6 +19,201 @@
   },
   "routes": [
     {
+      "route": "/bac1/",
+      "redirect": "/#bac1",
+      "statusCode": 302
+    },
+    {
+      "route": "/bac2/",
+      "redirect": "/#bac2",
+      "statusCode": 302
+    },
+    {
+      "route": "/comb2/assets/auth.js",
+      "redirect": "/assets/auth.js",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/assets/flashcard-engine.js",
+      "redirect": "/assets/flashcard-engine.js",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/assets/quiz-engine.css",
+      "redirect": "/assets/quiz-engine.css",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/assets/quiz-engine.js",
+      "redirect": "/assets/quiz-engine.js",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/droit/fiches-liens.html",
+      "redirect": "/bac2/droit/fiches-liens.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/droit/fiches.html",
+      "redirect": "/bac2/droit/fiches.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/droit/fiches3.html",
+      "redirect": "/bac2/droit/fiches3.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/droit/quizz.html",
+      "redirect": "/bac2/droit/quizz.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/ecriture-digitale/exam/index.html",
+      "redirect": "/bac2/ecriture-digitale/exam/index.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/ecriture-digitale/exam/",
+      "redirect": "/bac2/ecriture-digitale/exam/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/ecriture-digitale/exam",
+      "redirect": "/bac2/ecriture-digitale/exam/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/index.html",
+      "redirect": "/bac2/examen-blanc/index.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/",
+      "redirect": "/bac2/examen-blanc/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc",
+      "redirect": "/bac2/examen-blanc/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/institutions-politiques-publiques/index.html",
+      "redirect": "/bac2/examen-blanc/institutions-politiques-publiques/index.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/institutions-politiques-publiques/",
+      "redirect": "/bac2/examen-blanc/institutions-politiques-publiques/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/institutions-politiques-publiques",
+      "redirect": "/bac2/examen-blanc/institutions-politiques-publiques/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/philosophie-medias-communication/fiches.html",
+      "redirect": "/bac2/examen-blanc/philosophie-medias-communication/fiches.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/philosophie-medias-communication/index.html",
+      "redirect": "/bac2/examen-blanc/philosophie-medias-communication/index.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/philosophie-medias-communication/",
+      "redirect": "/bac2/examen-blanc/philosophie-medias-communication/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/philosophie-medias-communication",
+      "redirect": "/bac2/examen-blanc/philosophie-medias-communication/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/flashcards/index.html",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/flashcards/index.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/flashcards/",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/flashcards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/flashcards",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/flashcards/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/index.html",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/index.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/quiz/index.html",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/quiz/index.html",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/quiz/",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/quiz/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/examen-blanc/vocabulaire-neerlandais/quiz",
+      "redirect": "/bac2/examen-blanc/vocabulaire-neerlandais/quiz/",
+      "statusCode": 301
+    },
+    {
+      "route": "/notes/",
+      "redirect": "/bac1/notes/",
+      "statusCode": 301
+    },
+    {
+      "route": "/notes",
+      "redirect": "/bac1/notes/",
+      "statusCode": 301
+    },
+    {
+      "route": "/notes/index.html",
+      "redirect": "/bac1/notes/",
+      "statusCode": 301
+    },
+    {
+      "route": "/notes/bac1-q1.json",
+      "redirect": "/bac1/notes/manifest.json",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/comb2/*",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
       "route": "/money-clicker/*",
       "redirect": "https://app.lorent.co/money-clicker/",
       "statusCode": 301

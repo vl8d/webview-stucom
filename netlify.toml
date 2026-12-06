@@ -8,11 +8,32 @@
   publish = "."
   command = ""
 
-# Équivalent Netlify de "trailingSlash": "always" : /comb2/examen-blanc doit
-# résoudre vers /comb2/examen-blanc/index.html sans slash final manuel.
+# Organisation par année : comb2 -> bac2, assets partagés à la racine,
+# notes BAC1 sous /bac1/notes/. Les anciennes adresses redirigent.
 [[redirects]]
-  from = "/comb2/examen-blanc"
-  to = "/comb2/examen-blanc/"
+  from = "/comb2/assets/*"
+  to = "/assets/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/comb2/*"
+  to = "/bac2/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/notes/*"
+  to = "/bac1/notes/"
+  status = 301
+
+# Équivalent Netlify de "trailingSlash": "always".
+[[redirects]]
+  from = "/bac2/examen-blanc"
+  to = "/bac2/examen-blanc/"
+  status = 301
+
+[[redirects]]
+  from = "/bac1/notes"
+  to = "/bac1/notes/"
   status = 301
 
 [[redirects]]
@@ -22,7 +43,7 @@
 
 [[redirects]]
   from = "/notes"
-  to = "/notes/"
+  to = "/bac1/notes/"
   status = 301
 
 # Compte Monnaie a déménagé sur applor (app.lorent.co). Redirection permanente

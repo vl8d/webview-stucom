@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cartes Flash - Vocabulaire Néerlandais</title>
     <meta name="description" content="Cartes flash FR/NL classées par thème, avec répétition espacée (méthode Leitner).">
-    <link rel="stylesheet" href="../../../assets/quiz-engine.css">
+    <link rel="stylesheet" href="/assets/quiz-engine.css">
 </head>
 <body>
 
@@ -14,9 +14,9 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-<script src="../../../assets/auth.js"></script>
-<script src="../../../assets/quiz-engine.js"></script>
-<script src="../../../assets/flashcard-engine.js"></script>
+<script src="/assets/auth.js"></script>
+<script src="/assets/quiz-engine.js"></script>
+<script src="/assets/flashcard-engine.js"></script>
 <script>
     function deck(id, label, pairs) {
         return { id, label, cards: pairs.map(p => ({ front: p[0], back: p[1] })) };
