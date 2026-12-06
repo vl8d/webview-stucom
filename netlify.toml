@@ -20,6 +20,11 @@
   to = "/mindmap/"
   status = 301
 
+[[redirects]]
+  from = "/notes"
+  to = "/notes/"
+  status = 301
+
 # Compte Monnaie a déménagé sur applor (app.lorent.co). Redirection permanente
 # pour les favoris ; la note côté applor est dans SETUP.md §6.
 [[redirects]]

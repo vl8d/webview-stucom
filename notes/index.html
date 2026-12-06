@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Notes BAC1 · stucom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --grey:  #888;
+    --mid:   #1a1a1a;
+    --line:  #252525;
+    --accent: #7FB8E6;
+  }
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    padding: 3rem 1.25rem;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  a { color: inherit; }
+
+  header { margin-bottom: 2.2rem; }
+  .back { font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); text-decoration: none; }
+  .back:hover { color: var(--white); }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    font-size: 2.8rem;
+    letter-spacing: .08em;
+    margin-top: .8rem;
+  }
+  .sub { font-size: .72rem; color: var(--grey); line-height: 1.6; }
+
+  .bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    border: 1px solid var(--line); border-radius: 3px;
+    padding: .7rem 1rem; margin-bottom: 1.6rem; font-size: .7rem; color: var(--grey);
+  }
+  .bar button { background: none; border: none; color: var(--grey); font: inherit; text-decoration: underline; cursor: pointer; }
+  .bar button:hover { color: var(--white); }
+
+  input[type=search] {
+    width: 100%; background: var(--black); color: var(--white);
+    border: 1px solid var(--line); border-radius: 3px;
+    font: inherit; font-size: .8rem; padding: .7rem .9rem; margin-bottom: 1.6rem;
+  }
+  input[type=search]:focus { outline: none; border-color: #555; }
+
+  section.course { margin-bottom: 2rem; }
+  section.course h2 {
+    font-family: 'Bebas Neue', sans-serif; font-weight: 400;
+    font-size: 1.35rem; letter-spacing: .05em;
+    border-left: 3px solid var(--accent); padding-left: .6rem; margin-bottom: .6rem;
+  }
+  ul.files { list-style: none; border-top: 1px solid var(--line); }
+  ul.files li {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center;
+    padding: .65rem .2rem; border-bottom: 1px solid var(--line); font-size: .78rem;
+  }
+  .fauthor { color: var(--grey); font-size: .7rem; }
+  .fsize { color: var(--grey); font-size: .68rem; white-space: nowrap; }
+  ul.files button {
+    background: none; border: 1px solid var(--line); border-radius: 3px;
+    color: var(--accent); font: inherit; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
+    padding: .35rem .7rem; cursor: pointer;
+  }
+  ul.files button:hover { border-color: var(--accent); }
+  ul.files button:disabled { opacity: .5; cursor: wait; }
+
+  .auth { text-align: center; padding: 3rem 1rem; border: 1px solid var(--line); border-radius: 3px; }
+  .auth p { font-size: .78rem; color: var(--grey); line-height: 1.6; margin-bottom: 1.4rem; }
+  .auth .btn {
+    display: inline-block; background: var(--white); color: var(--black); border: none; border-radius: 3px;
+    font: inherit; font-size: .75rem; padding: .75rem 1.3rem; cursor: pointer; margin: .3rem;
+  }
+  .auth .btn.alt { background: none; color: var(--grey); border: 1px solid var(--line); }
+  .err { color: #e0786c; font-size: .72rem; margin-top: 1rem; min-height: 1em; }
+  .spinner { width: 22px; height: 22px; border: 2px solid var(--line); border-top-color: var(--white); border-radius: 50%; margin: 0 auto; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hidden { display: none !important; }
+
+  footer { margin-top: 3rem; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); text-align: center; }
+
+  @media (max-width: 560px) {
+    ul.files li { grid-template-columns: 1fr auto; }
+    .fsize { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="back" href="/">← stucom</a>
+  <h1>Notes BAC1 · Q1</h1>
+  <p class="sub">Notes de cours, synthèses et supports partagés entre étudiants. Réservé aux comptes @student.isfsc.be, pour usage personnel : merci de ne pas les republier ailleurs.</p>
+</header>
+
+<div id="loading" class="auth"><div class="spinner"></div></div>
+
+<div id="login" class="auth hidden">
+  <p>Connecte-toi avec ton compte ISFSC (@student.isfsc.be) pour accéder aux notes.</p>
+  <button class="btn" id="msLoginBtn">Se connecter avec Microsoft (ISFSC)</button>
+  <button class="btn alt" id="googleLoginBtn">Google</button>
+  <div class="err" id="loginError"></div>
+</div>
+
+<div id="denied" class="auth hidden">
+  <p>Le compte <strong id="deniedEmail"></strong> n'a pas accès.<br>Reconnecte-toi avec ton adresse @student.isfsc.be.</p>
+  <button class="btn" id="switchBtn">Changer de compte</button>
+</div>
+
+<div id="content" class="hidden">
+  <div class="bar">
+    <span>Connecté : <span id="userEmail"></span></span>
+    <button id="logoutBtn">Se déconnecter</button>
+  </div>
+  <input type="search" id="search" placeholder="Filtrer (cours, type, auteur…)" autocomplete="off">
+  <div id="courses"></div>
+  <p class="err" id="dlError"></p>
+</div>
+
+<footer>stucom · notes</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="/comb2/assets/auth.js"></script>
+<script>
+(function () {
+  'use strict';
+  const DOMAIN = '@student.isfsc.be';
+  const $ = id => document.getElementById(id);
+  const show = id => ['loading', 'login', 'denied', 'content'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+  let manifest = null;
+
+  function fmtSize(b) {
+    return b >= 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko';
+  }
+  function authorLabel(a) {
+    return a === 'inconnu' ? 'auteur inconnu' : a;
+  }
+
+  function render(filter) {
+    const q = (filter || '').trim().toLowerCase();
+    const root = $('courses');
+    root.textContent = '';
+    manifest.courses.forEach(course => {
+      const files = course.files.filter(f =>
+        !q || (course.name + ' ' + f.type + ' ' + f.author + ' ' + f.file).toLowerCase().includes(q));
+      if (!files.length) return;
+      const sec = document.createElement('section');
+      sec.className = 'course';
+      const h = document.createElement('h2');
+      h.textContent = course.name;
+      const ul = document.createElement('ul');
+      ul.className = 'files';
+      files.forEach(f => {
+        const li = document.createElement('li');
+        const info = document.createElement('div');
+        const t = document.createElement('div');
+        t.className = 'ftype';
+        t.textContent = f.type;
+        const a = document.createElement('div');
+        a.className = 'fauthor';
+        a.textContent = authorLabel(f.author);
+        info.append(t, a);
+        const size = document.createElement('span');
+        size.className = 'fsize';
+        size.textContent = fmtSize(f.size);
+        const btn = document.createElement('button');
+        btn.textContent = 'Ouvrir';
+        btn.addEventListener('click', () => openFile(f.file, btn));
+        li.append(info, size, btn);
+        ul.append(li);
+      });
+      sec.append(h, ul);
+      root.append(sec);
+    });
+    if (!root.children.length) root.textContent = 'Aucun fichier ne correspond.';
+  }
+
+  async function openFile(file, btn) {
+    $('dlError').textContent = '';
+    // Fenêtre ouverte tout de suite (clic utilisateur) pour éviter le bloqueur de popups.
+    const win = window.open('', '_blank');
+    btn.disabled = true;
+    try {
+      const token = await AuthGate.getAuth().currentUser.getIdToken();
+      const res = await fetch('/api/notes-link?f=' + encodeURIComponent(file), {
+        headers: { 'X-Firebase-Token': token }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || 'erreur ' + res.status);
+      if (win) win.location.href = data.url; else window.location.href = data.url;
+    } catch (e) {
+      if (win) win.close();
+      $('dlError').textContent = 'Impossible d\'ouvrir le fichier : ' + e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function wire(id, fn) {
+    $(id).addEventListener('click', () => {
+      $('loginError').textContent = '';
+      fn().catch(e => {
+        if (e && e.code === 'auth/popup-blocked') return AuthGate.signInGoogleRedirect();
+        $('loginError').textContent = (e && e.message) || 'Connexion impossible.';
+      });
+    });
+  }
+  wire('msLoginBtn', () => AuthGate.signInMicrosoft());
+  wire('googleLoginBtn', () => AuthGate.signInGoogle());
+  $('logoutBtn').addEventListener('click', () => AuthGate.signOut());
+  $('switchBtn').addEventListener('click', () => AuthGate.signOut());
+  $('search').addEventListener('input', e => render(e.target.value));
+
+  const manifestReady = fetch('/notes/bac1-q1.json').then(r => r.json()).then(m => { manifest = m; });
+
+  AuthGate.onReady(async user => {
+    if (!user) return show('login');
+    const email = (user.email || '').toLowerCase();
+    if (!email.endsWith(DOMAIN)) {
+      $('deniedEmail').textContent = user.email || 'sans adresse';
+      return show('denied');
+    }
+    $('userEmail').textContent = user.email;
+    await manifestReady;
+    render($('search').value);
+    show('content');
+  });
+})();
+</script>
+</body>
+</html>
