@@ -5,7 +5,9 @@
    1. Vérifie le jeton Firebase (projet stucom-mindmap) envoyé par la page
       dans l'en-tête X-Firebase-Token (Azure SWA peut réécrire Authorization).
    2. N'accepte que les adresses @student.isfsc.be.
-   3. N'accepte que des noms au format BACn_cours_type_auteur.pdf|zip.
+   3. ?f= : noms au format BACn_cours_type_auteur.pdf|zip.
+      ?k= : clé complète, seulement si elle correspond à EXTRA_KEY_PATTERNS
+      (ex. podcasts de socio déjà rangés sur le Space).
       L'année (BACn) choisit le dossier privé sur le Space (YEAR_PREFIX) :
       ajouter un quadri = uploader + compléter le manifeste ; ajouter une
       année = une ligne dans YEAR_PREFIX.
@@ -30,6 +32,10 @@ const YEAR_PREFIX = {
     BAC2: 'isfsc/comb2/notes/'
 };
 const FILE_PATTERN = /^(BAC[1-5])_[a-z0-9-]+_[a-z0-9-]+_[a-z0-9-]+\.(pdf|zip)$/;
+// Fichiers déjà rangés ailleurs sur le Space, demandés par clé complète (?k=).
+const EXTRA_KEY_PATTERNS = [
+    /^isfsc\/comb1\/socio\/podcasts\/[a-z0-9-]+\.mp3$/
+];
 
 let certCache = { certs: null, expires: 0 };
 
@@ -120,10 +126,16 @@ const json = (status, body) => ({
 });
 
 async function handle(req) {
-    const file = (req.query && req.query.f) || '';
-    const match = FILE_PATTERN.exec(file);
-    const prefix = match && YEAR_PREFIX[match[1]];
-    if (!prefix) return json(404, { error: 'fichier inconnu' });
+    const q = req.query || {};
+    let key = null;
+    if (q.k) {
+        if (EXTRA_KEY_PATTERNS.some(re => re.test(q.k))) key = q.k;
+    } else {
+        const match = FILE_PATTERN.exec(q.f || '');
+        const prefix = match && YEAR_PREFIX[match[1]];
+        if (prefix) key = prefix + q.f;
+    }
+    if (!key) return json(404, { error: 'fichier inconnu' });
 
     const token = (req.headers && req.headers['x-firebase-token']) || '';
     let user = null;
@@ -141,7 +153,7 @@ async function handle(req) {
     const url = presign({
         bucket: process.env.DO_SPACES_BUCKET || 'trzcontent',
         region: process.env.DO_SPACES_REGION || 'ams3',
-        key: prefix + file,
+        key,
         accessKey: DO_SPACES_KEY,
         secret: DO_SPACES_SECRET,
         expires: LINK_TTL

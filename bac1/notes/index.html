@@ -188,7 +188,7 @@
         size.textContent = fmtSize(f.size);
         const btn = document.createElement('button');
         btn.textContent = 'Ouvrir';
-        btn.addEventListener('click', () => openFile(f.file, btn));
+        btn.addEventListener('click', () => openFile(f, btn));
         li.append(info, size, btn);
         ul.append(li);
       });
@@ -205,14 +205,15 @@
     if (!root.children.length) root.textContent = 'Aucun fichier ne correspond.';
   }
 
-  async function openFile(file, btn) {
+  async function openFile(f, btn) {
     $('dlError').textContent = '';
     // Fenêtre ouverte tout de suite (clic utilisateur) pour éviter le bloqueur de popups.
     const win = window.open('', '_blank');
     btn.disabled = true;
     try {
       const token = await AuthGate.getAuth().currentUser.getIdToken();
-      const res = await fetch('/api/notes-link?f=' + encodeURIComponent(file), {
+      const param = f.key ? 'k=' + encodeURIComponent(f.key) : 'f=' + encodeURIComponent(f.file);
+      const res = await fetch('/api/notes-link?' + param, {
         headers: { 'X-Firebase-Token': token }
       });
       const data = await res.json().catch(() => ({}));
