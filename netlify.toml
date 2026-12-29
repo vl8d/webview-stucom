@@ -31,6 +31,17 @@
   to = "/bac2/examen-blanc/"
   status = 301
 
+# E-Marketing est un cours de BAC 3 : déplacé depuis bac2/examen-blanc.
+[[redirects]]
+  from = "/bac2/examen-blanc/e-marketing/*"
+  to = "/bac3/e-marketing/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/bac3/e-marketing"
+  to = "/bac3/e-marketing/"
+  status = 301
+
 [[redirects]]
   from = "/bac3/ethique-ia"
   to = "/bac3/ethique-ia/"
