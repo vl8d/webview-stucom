@@ -29,6 +29,11 @@
       "statusCode": 302
     },
     {
+      "route": "/bac3/",
+      "redirect": "/#bac3",
+      "statusCode": 302
+    },
+    {
       "route": "/comb2/assets/auth.js",
       "redirect": "/assets/auth.js",
       "statusCode": 301

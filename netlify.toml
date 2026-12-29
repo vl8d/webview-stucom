@@ -32,6 +32,11 @@
   status = 301
 
 [[redirects]]
+  from = "/bac3/ethique-ia"
+  to = "/bac3/ethique-ia/"
+  status = 301
+
+[[redirects]]
   from = "/bac1/notes"
   to = "/bac1/notes/"
   status = 301

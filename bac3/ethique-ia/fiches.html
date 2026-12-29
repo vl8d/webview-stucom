@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches — Enjeux et éthique de l'IA</title>
+<meta name="description" content="Fiches de révision par module du cours Enjeux et éthique de l'IA dans la communication : mythes, néocolonialisme numérique, cyberpunk et slopaganda.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* Mêmes tokens que quiz-engine.css */
+:root { --bg-color: #0a0a0a; --container-bg: #1a1a1a; --card-bg: #141414; --text-color: #f5f5f0; --muted-color: #a8a29c; --line-color: #333; --accent-1: #a78bfa; --title-font: 'Bebas Neue', sans-serif; --main-font: 'DM Sans', sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; font-family: var(--main-font); background: var(--bg-color); color: var(--text-color); line-height: 1.6; }
+nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto; white-space: nowrap; background: rgba(10,10,10,.95); border-bottom: 1px solid var(--line-color); }
+nav a { flex: none; font-size: .8rem; color: var(--muted-color); text-decoration: none; padding: 7px 12px; border-radius: 20px; }
+nav a:hover, nav a:focus-visible { color: var(--text-color); background: var(--container-bg); }
+main, .hero { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.hero { padding-top: 48px; }
+h1, h2 { font-family: var(--title-font); font-weight: 400; letter-spacing: .02em; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.hero p { color: var(--muted-color); max-width: 65ch; }
+h2 { font-size: 1.9rem; color: var(--c); border-bottom: 1px solid var(--line-color); padding: 44px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 18px; }
+.card { background: var(--card-bg); border: 1px solid var(--line-color); border-radius: 10px; padding: 16px 18px; }
+h3 { margin: 0 0 8px; font-size: 1.05rem; }
+ul { margin: 0; padding-left: 18px; }
+li { margin-bottom: 6px; font-size: .95rem; }
+small { color: var(--muted-color); }
+footer { text-align: center; color: var(--muted-color); font-size: .8rem; padding: 50px 20px 30px; }
+</style>
+</head>
+<body>
+<nav aria-label="Modules"><a href="/bac3/ethique-ia/">← Examen blanc</a><a href="#m1">Mythes, éthique &amp; futur</a><a href="#m2">Néocolonialisme &amp; pouvoir numérique</a><a href="#m3">Cyberpunk, dystopie &amp; contrôle</a><a href="#m4">Désinformation &amp; IA</a><a href="#verifier">À vérifier</a></nav>
+<header class="hero"><h1>Enjeux et éthique de l'IA</h1><p>L'essentiel par module. Les pages indiquées sont celles des PDF du cours, en comptant depuis la première page du fichier.</p></header>
+<main>
+<section id="m1" style="--c:#4ade80">
+<h2>1. Mythes, éthique &amp; futur</h2>
+<div class="grid">
+<article class="card"><h3>Prométhée</h3><ul><li>Il distribue toutes les qualités aux espèces et oublie les humains.</li><li>Il leur donne le feu, donc la technique, qui asservit les autres espèces.</li><li>Châtiment de Zeus : foie dévoré chaque jour par un aigle.</li><li>Barraud : la technique pallie nos faiblesses, prolonge l'être, puis nous <b>subroge</b> (remplace).</li></ul><small>Les histoires, p. 5-6</small></article>
+<article class="card"><h3>Moctezuma II et Cortés (1519)</h3><ul><li>Il croit au retour du dieu Quetzalcoatl et ne tranche pas.</li><li>Il offre de l'or au lieu d'agir. Il perd l'honneur et la paix, l'empire tombe en 1521.</li><li>Da Empoli (<i>L'heure des prédateurs</i>) : nos dirigeants font pareil face à la tech.</li></ul><small>Les histoires, p. 6-8</small></article>
+<article class="card"><h3>Enjeux éthiques</h3><ul><li>Biais : IA de recrutement d'Amazon, qui écarte les femmes.</li><li>Données (RGPD) : profilage du fisc néerlandais, chute du gouvernement Rutte en 2021.</li><li>Alignement (Christiano) : l'IA fait ce que son concepteur attend.</li><li>SALA : une arme peut-elle décider seule de tirer ?</li><li>Pink Slime : faux médias locaux de propagande, absorbés puis répétés par les IA.</li></ul><small>Les histoires, p. 8-11</small></article>
+<article class="card"><h3>Origines de l'IA</h3><ul><li>Dartmouth, été 1956 : « Artificial Intelligence ».</li><li>Statistique et corrélation, pas raison. Barraud préfère « Artificial Cleverness ».</li><li>4 révolutions : vapeur (XVIIIe), électricité (1870), informatique (1970), IA.</li><li>« Les USA inventent, la Chine copie, l'Europe légifère. »</li></ul><small>Les histoires, p. 11-13</small></article>
+<article class="card"><h3>Trois niveaux d'IA</h3><ul><li>Faible (ANI) : tâche précise. ChatGPT, Copilot, reconnaissance faciale, recommandation.</li><li>Forte (AGI) : niveau humain, apprend seule, transfère ses acquis. Pas encore atteinte.</li><li>Super (ASI) : dépasse tous les humains, pourrait échapper à la morale.</li><li>Superalignement : garder les ASI fidèles aux valeurs humaines. Mais lesquelles ?</li></ul><small>Les histoires, p. 13-16</small></article>
+<article class="card"><h3>La fiction</h3><ul><li>Asimov, <i>Runaround</i> (1942), 3 lois : ne pas nuire, obéir, se protéger, dans cet ordre.</li><li>Speedy est bloqué entre les lois 2 et 3.</li><li>Barjavel, <i>Ravage</i> (1943) : dépendance à la technologie.</li><li>Kubrick et Clarke, <i>2001</i> (1968) : HAL 9000 tue l'équipage.</li><li>Shelley, <i>Frankenstein</i> : la créature se retourne contre son créateur.</li></ul><small>Les histoires, p. 16-19</small></article>
+</div>
+</section>
+<section id="m2" style="--c:#EFBF04">
+<h2>2. Néocolonialisme &amp; pouvoir numérique</h2>
+<div class="grid">
+<article class="card"><h3>BAATMMAN</h3><ul><li>Broadcom, Apple, Amazon, Tesla, Meta, Microsoft, Alphabet, Nvidia.</li><li>Tech américaine valant environ 1 000 milliards de dollars ou plus chacune.</li><li>OpenAI n'y est pas (147 milliards en février 2025).</li></ul><small>Néocolonialisme, p. 1-2</small></article>
+<article class="card"><h3>Trois colonialismes</h3><ul><li>Territorial (XVe-XXe) : terres, ressources. Trace : le franc CFA.</li><li>Culturel et cognitif (XXe) : langues, récits, valeurs.</li><li>Néocolonialisme (XXe-XXIe) : dépendance au FMI, à la Banque mondiale, à des modèles importés.</li></ul><small>Néocolonialisme, p. 3</small></article>
+<article class="card"><h3>Trois leviers numériques</h3><ul><li>Infrastructures : data centers, cloud, câbles sous-marins (75 % financés par Meta, Google, Amazon, Microsoft).</li><li>Données : le « surplus comportemental » du capitalisme de surveillance (Zuboff).</li><li>Normes : le soft power (Joseph Nye). Exemple : le hallyu coréen.</li></ul><small>Néocolonialisme, p. 4-6 et 13</small></article>
+<article class="card"><h3>Penser le contrôle</h3><ul><li>Foucault : discipline subtile plutôt que contrainte.</li><li>Byung-Chul Han : séduction et manipulation des désirs.</li><li>Moukheiber : les IA sont WEIRD, d'où une homogénéisation culturelle.</li><li>Abdelmelek : le Sud, consommateur passif. Colonisation des imaginaires.</li></ul><small>Néocolonialisme, p. 6-8</small></article>
+<article class="card"><h3>IA Act et souveraineté</h3><ul><li>IA Act : premier cadre légal global, mais limité à l'UE.</li><li>Interdit : manipulation psychologique, notation sociale.</li><li>Exige : traçabilité, robustesse, savoir si on parle à un bot.</li><li>Souveraineté : reprendre données, infrastructures et récits.</li></ul><small>Néocolonialisme, p. 7-8</small></article>
+<article class="card"><h3>Les sacrifiés de l'IA (Henri Poulain)</h3><ul><li>150 à 450 millions de data workers (Banque mondiale, 2021).</li><li>Sud global : salaires bas, chômage, institutions faibles.</li><li>Contenus violents à annoter, trauma, silence imposé, pas de syndicat.</li><li>Minerais : cuivre, cobalt, lithium. Coût caché derrière le mot « cloud ».</li></ul><small>Néocolonialisme, p. 9-12</small></article>
+<article class="card"><h3>TESCREAL et techno-solutionnisme</h3><ul><li>Transhumanisme, extropianisme, singularitarisme, cosmisme, rationalisme, altruisme efficace, long-termisme.</li><li>Long-termisme : un futur rêvé excuse les dégâts présents.</li><li>L'IA générale vue comme un dieu ou un démon.</li><li>Techno-solutionnisme : croire que la technologie résoudra tout.</li></ul><small>Néocolonialisme, p. 12-13</small></article>
+<article class="card"><h3>Points communs et nuances</h3><ul><li>Commun : extraction (données et minerais), asymétrie, colonisation culturelle.</li><li>Nuance 1 : pas de coercition militaire, mais un consentement d'usage.</li><li>Nuance 2 : l'Europe riche est vassale aussi (Cloud Act).</li><li>Nuance 3 : on peut en sortir (India Stack, Brésil).</li></ul><small>Néocolonialisme, p. 13-15</small></article>
+</div>
+</section>
+<section id="m3" style="--c:#fb923c">
+<h2>3. Cyberpunk, dystopie &amp; contrôle</h2>
+<div class="grid">
+<article class="card"><h3>Asma Mhalla</h3><ul><li>Politologue et essayiste tuniso-française, née en 1984.</li><li><i>Technopolitique</i> (2024), puis <i>Cyberpunk, le nouveau système totalitaire</i> (2025).</li><li>Thèse : le pouvoir devient politique et technologique, mais on peut encore en sortir.</li></ul><small>Cyberpunk, p. 1-2</small></article>
+<article class="card"><h3>Gaslighting politique</h3><ul><li>Origine : la pièce <i>Gas Light</i> (1938), un mari fait douter sa femme du réel.</li><li>En politique : saturer, brouiller, faire spectacle.</li><li>Effet : plus le temps de réfléchir.</li></ul><small>Cyberpunk, p. 2-3</small></article>
+<article class="card"><h3>Cyber + punk</h3><ul><li>Mouvement de SF des années 70-80 : William Gibson, Bruce Sterling.</li><li>Cyber : information, réseaux, IA. Punk : « No Future », les dominés.</li><li>Œuvres : Matrix, Blade Runner, Black Mirror, Starmania.</li><li>Prospera (Honduras) : laboratoire cyberlibertarien réel.</li></ul><small>Cyberpunk, p. 3-4</small></article>
+<article class="card"><h3>« Le futur est déjà là »</h3><ul><li>Gibson : la dystopie est devenue réalité.</li><li>Dystopies : Huxley (1932), Orwell (1949), Bradbury (1953).</li><li>Trois marqueurs : mégapole d'individus isolés, État discret mais surveillant, fusion humain-machine.</li></ul><small>Cyberpunk, p. 5-6</small></article>
+<article class="card"><h3>Le Léviathan à deux têtes</h3><ul><li>Big State (l'État) et Big Tech (la technologie).</li><li>Deux Big States : USA et Chine. L'Europe régule.</li><li>DOGE : affaiblir l'État mais renforcer le contrôle.</li><li>Palantir (Alex Karp) : surveillance, appui à l'ICE.</li></ul><small>Cyberpunk, p. 8-9</small></article>
+<article class="card"><h3>Vagues d'hystérie</h3><ul><li>Deep Blue (1997), AlphaGo (2016), métavers, ChatGPT (2022).</li><li>Environ une vague tous les 10 ans : garder la mémoire longue.</li><li>Derrière les récits : enjeux financiers et idéologiques.</li></ul><small>Cyberpunk, p. 7-8</small></article>
+<article class="card"><h3>Novlangue et liberté</h3><ul><li>Orwell : moins de mots, donc moins de pensée critique.</li><li>Exemples : « Gulf of America », « woke ».</li><li>Musk vide la « liberté d'expression » de son sens.</li><li>TINA (Thatcher) : Mhalla le refuse. Notre consentement est leur talon d'Achille.</li></ul><small>Cyberpunk, p. 10-12</small></article>
+</div>
+</section>
+<section id="m4" style="--c:#f87171">
+<h2>4. Désinformation &amp; IA</h2>
+<div class="grid">
+<article class="card"><h3>Économie de l'attention</h3><ul><li>Notre temps d'écran est capté et vendu.</li><li>Le Lay (TF1, 2004) : « temps de cerveau humain disponible ».</li><li>Captologie : le numérique comme outil de persuasion.</li><li>Le meilleur appât : les émotions.</li></ul><small>Slopaganda, p. 1</small></article>
+<article class="card"><h3>Slopaganda</h3><ul><li>Slop (bouillie de contenus IA) + propaganda.</li><li>Ne cherche pas forcément à paraître vraie, contrairement au deepfake.</li><li>Pilier 1 : « emocratie », l'émotion avant la crédibilité.</li><li>Pilier 2 : personnaliser et propager vite.</li><li>Pilier 3 : répéter, jusqu'à douter de tout.</li></ul><small>Slopaganda, p. 1-2</small></article>
+<article class="card"><h3>Ce que l'IA change</h3><ul><li>Coût presque nul.</li><li>Faux contenus et clonage de voix faciles.</li><li>Contenus calibrés pour les algorithmes.</li><li>Aucun camp n'en a le monopole. Le droit à la caricature demeure.</li></ul><small>Slopaganda, p. 2-3</small></article>
+<article class="card"><h3>Cas : Espagne 2026</h3><ul><li>Vidéos du PP : faux aveux de proches de Sánchez, maillot du Maroc.</li><li>Mention « IA » illisible.</li><li>Doute semé sur le vote par correspondance.</li><li>Junta Electoral Central : recours rejeté (satire, liberté d'expression, loi trop ancienne).</li></ul><small>Slopaganda, p. 3-5</small></article>
+<article class="card"><h3>Cas : Roumanie et Inde</h3><ul><li>Roumanie, novembre 2024 : Georgescu passe d'environ 5 % à 22,94 % grâce à TikTok.</li><li>Faux comptes, algorithmes, influenceurs payés.</li><li>Inde : discours traduits par IA dans de nombreuses langues.</li></ul><small>Slopaganda, p. 6-7</small></article>
+<article class="card"><h3>La recette</h3><ul><li>1. Créer ou acheter des pages.</li><li>2. Multiplier les contenus avec l'IA.</li><li>3. Amplifier artificiellement.</li><li>4. Encaisser : argent ou idéologie. Fermes vietnamiennes : l'argent.</li></ul><small>Slopaganda, p. 6-7</small></article>
+<article class="card"><h3>Les réponses</h3><ul><li>AI Act : transparence, retrait des contenus trompeurs. Application inégale.</li><li>Tension entre sécurité et liberté d'expression.</li><li>EDMO : observatoire européen, fact-checking. Outils : Factfare, tutos AFP.</li><li>IA utile : les tests qui situent tes idées face aux partis.</li></ul><small>Slopaganda, p. 5 et 7</small></article>
+</div>
+</section>
+<section id="verifier" style="--c:#a78bfa">
+<h2>À vérifier dans le cours</h2>
+<ul style="margin-top:18px"><li>Prométhée (Les histoires, p. 5-6) : dans le <i>Protagoras</i>, c'est son frère Épiméthée (« celui qui réfléchit après coup ») qui distribue les qualités et oublie les humains. Prométhée (« le prévoyant ») répare en volant le feu. Le cours fusionne les deux.</li><li><i>Ravage</i> (Les histoires, p. 18) : le cours situe l'action en 1952. Dans le roman, elle se passe en 2052.</li><li>SALA (Les histoires, p. 10) : le terme usuel est « systèmes d'armes létales <b>autonomes</b> », pas « automatiques ».</li><li>Câbles (Néocolonialisme, p. 5) : le texte dit que les 50 câbles les plus puissants sont américains. Le titre de l'article cité dit « la majorité des 50 ».</li><li>Data worker à Nairobi (Néocolonialisme, p. 11) : 12 tâches à 0,83 dollar font environ 10 dollars, pas 9.</li><li>Palantir (Cyberpunk, p. 9) : Alex Karp en est le patron et l'un des cofondateurs, avec Peter Thiel notamment, pas l'unique créateur.</li><li>« Gazlighting » (Cyberpunk, p. 2) : l'orthographe usuelle est « gaslighting ».</li><li>Roumanie (Slopaganda, p. 6) : le cours ne précise pas la suite. La Cour constitutionnelle a annulé l'élection en décembre 2024.</li></ul>
+</section>
+</main>
+<footer>stucom · enjeux et éthique de l'IA · fiches</footer>
+</body>
+</html>
