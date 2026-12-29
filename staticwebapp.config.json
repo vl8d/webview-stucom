@@ -29,6 +29,26 @@
       "statusCode": 302
     },
     {
+      "route": "/bac3/",
+      "redirect": "/#bac3",
+      "statusCode": 302
+    },
+    {
+      "route": "/bac2/examen-blanc/e-marketing/",
+      "redirect": "/bac3/e-marketing/",
+      "statusCode": 301
+    },
+    {
+      "route": "/bac2/examen-blanc/e-marketing/index.html",
+      "redirect": "/bac3/e-marketing/",
+      "statusCode": 301
+    },
+    {
+      "route": "/bac2/examen-blanc/e-marketing/fiches.html",
+      "redirect": "/bac3/e-marketing/fiches.html",
+      "statusCode": 301
+    },
+    {
       "route": "/comb2/assets/auth.js",
       "redirect": "/assets/auth.js",
       "statusCode": 301
