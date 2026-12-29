@@ -13,6 +13,7 @@
      backHref: '../../index.html',      // optionnel
      backLabel: '← Retour',             // optionnel
      levelNames: {1:'Novice', 2:'Intermédiaire', 3:'Avancé', 4:'Expert', 5:'Maître'}, // optionnel
+     levelLabel: 'Niveau', levelShort: 'Lvl', // optionnel (ex. 'Module' / 'Mod.' pour un quiz par module)
      questions: [
        { level: 1, question: '...', options: ['A','B','C'], correctAnswer: 'B', explanation: '...' },
        ...
@@ -44,6 +45,8 @@
             backHref: null,
             backLabel: '← Retour',
             levelNames: { 1: 'Novice', 2: 'Intermédiaire', 3: 'Avancé', 4: 'Expert', 5: 'Maître' },
+            levelLabel: 'Niveau',
+            levelShort: 'Lvl',
             questions: []
         }, config || {});
 
@@ -178,7 +181,7 @@
         const allBtn = makeFilterBtn('all', `Examen Complet (${cfg.questions.length}Q)`, true);
         els.filters.appendChild(allBtn);
         levelsPresent.forEach(lvl => {
-            const label = `Lvl ${lvl} : ${cfg.levelNames[lvl] || lvl}`;
+            const label = `${cfg.levelShort} ${lvl} : ${cfg.levelNames[lvl] || lvl}`;
             els.filters.appendChild(makeFilterBtn(String(lvl), label, false));
         });
 
@@ -236,7 +239,7 @@
                 block.id = `q${index}`;
 
                 let html = `
-                    <div class="badge">Niveau ${q.level}</div>
+                    <div class="badge">${cfg.levelLabel} ${q.level}</div>
                     <div class="q-number">${index + 1} / ${currentQuestions.length}</div>
                     <div class="question-text">${escapeHtml(q.question)}</div>
                     <div class="options">

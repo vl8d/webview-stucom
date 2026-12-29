@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches — E-Marketing &amp; Budgétisation</title>
+<meta name="description" content="Fiches de révision par module du cours d'E-Marketing &amp; Budgétisation : canaux, données, SEO, GEO, inbound, SEA, display, réseaux sociaux, e-mailing et budget.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* Mêmes tokens que quiz-engine.css */
+:root { --bg-color: #0a0a0a; --container-bg: #1a1a1a; --card-bg: #141414; --text-color: #f5f5f0; --muted-color: #a8a29c; --line-color: #333; --accent-1: #4ade80; --title-font: 'Bebas Neue', sans-serif; --main-font: 'DM Sans', sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; font-family: var(--main-font); background: var(--bg-color); color: var(--text-color); line-height: 1.6; }
+nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto; white-space: nowrap; background: rgba(10,10,10,.95); border-bottom: 1px solid var(--line-color); }
+nav a { flex: none; font-size: .8rem; color: var(--muted-color); text-decoration: none; padding: 7px 12px; border-radius: 20px; }
+nav a:hover, nav a:focus-visible { color: var(--text-color); background: var(--container-bg); }
+main, .hero { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.hero { padding-top: 48px; }
+h1, h2 { font-family: var(--title-font); font-weight: 400; letter-spacing: .02em; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.hero p { color: var(--muted-color); max-width: 65ch; }
+h2 { font-size: 1.9rem; color: var(--c); border-bottom: 1px solid var(--line-color); padding: 44px 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 18px; }
+.card { background: var(--card-bg); border: 1px solid var(--line-color); border-radius: 10px; padding: 16px 18px; }
+h3 { margin: 0 0 8px; font-size: 1.05rem; }
+ul { margin: 0; padding-left: 18px; }
+li { margin-bottom: 6px; font-size: .95rem; }
+small { color: var(--muted-color); }
+footer { text-align: center; color: var(--muted-color); font-size: .8rem; padding: 50px 20px 30px; }
+</style>
+</head>
+<body>
+<nav aria-label="Modules"><a href="index.html">← Examen blanc</a><a href="#m1">Intro, canaux &amp; données</a><a href="#m2">SEO</a><a href="#m3">GEO, pub IA &amp; inbound</a><a href="#m4">SEA, display &amp; YouTube</a><a href="#m5">Social, e-mail &amp; budget</a><a href="#verifier">À vérifier</a></nav>
+<header class="hero"><h1>E-Marketing &amp; Budgétisation</h1><p>L'essentiel par module, avec les slides correspondants. Le module 5 vient de notes de cours et des exercices, pas des slides.</p></header>
+<main>
+<section id="m1" style="--c:#4ade80">
+<h2>1. Intro, canaux &amp; données</h2>
+<div class="grid">
+<article class="card"><h3>Parcours client</h3><ul><li>VOIR : client passif → être vu, sensibiliser.</li><li>PENSER : il cherche et compare → être visible là où il cherche, susciter l'intérêt.</li><li>AGIR : il passe à l'action → inciter, simplifier la conversion.</li><li>Ensuite (AIMER) : remercier, fidéliser, créer du lien.</li></ul><small>Slides 13 à 17</small></article>
+<article class="card"><h3>POEM</h3><ul><li>Paid = acheté : SEA, posts sponsorisés, display, influenceurs payés, affiliation, GEA.</li><li>Owned = à soi : site, app, pages sociales, newsletter, fiche Google.</li><li>Earned = gagné : mentions, avis, partages, UGC, SEO, GEO.</li><li>But : maximiser la visibilité à moindre coût.</li></ul><small>Slides 20 à 21</small></article>
+<article class="card"><h3>Quel canal, quelle phase</h3><ul><li>VOIR : display et vidéo (profil), réseaux sociaux.</li><li>PENSER : moteurs, site, comparateurs, affiliation, display contextuel et retargeting, IA.</li><li>AGIR : moteurs, site, page sociale, retargeting, IA.</li><li>Fidéliser : e-mail et réseaux sociaux.</li></ul><small>Slides 28</small></article>
+<article class="card"><h3>Types de données</h3><ul><li>Zero-party : donnée par l'utilisateur (quiz, concours).</li><li>First-party : collectée par le site sur ses utilisateurs.</li><li>Second-party : partagée entre 2 parties.</li><li>Third-party : collectée par une autre entreprise.</li></ul><small>Slides 35 à 36</small></article>
+<article class="card"><h3>Cadre légal</h3><ul><li>RGPD, 4 cas du cours : autorisation, obligation légale, contrat, intérêt légitime.</li><li>Opt-in explicite, opt-out toujours possible, partiel de préférence.</li><li>DMA : pas de croisement entre services sans accord.</li><li>DSA : pas de profilage des mineurs ni sur données sensibles.</li></ul><small>Slides 39 à 41</small></article>
+<article class="card"><h3>Après les cookies tiers</h3><ul><li>First-party et zero-party data, onboarding CRM (Customer Match).</li><li>Server-side tracking (Meta CAPI), Consent Mode v2.</li><li>Data Clean Rooms et ciblage contextuel sémantique.</li><li>Évolution du ciblage : emplacement → comportemental → contextuel IA.</li></ul><small>Slides 42 à 44</small></article>
+</div>
+</section>
+<section id="m2" style="--c:#EFBF04">
+<h2>2. SEO</h2>
+<div class="grid">
+<article class="card"><h3>Fonctionnement de Google</h3><ul><li>Exploration → indexation → ranking.</li><li>Critères : pertinence, backlinks, récence, mobile, vitesse, expérience utilisateur.</li><li>SERP = page de résultats. Zero-click = réponse sans visite.</li><li>Featured snippet = résultat zéro. AI Overview 2024, AI Mode 2025.</li></ul><small>Slides 25 à 29</small></article>
+<article class="card"><h3>Intentions de recherche</h3><ul><li>Navigationnelle : « connexion facebook ».</li><li>Informationnelle : « comment faire un gâteau ».</li><li>Commerciale (comparer) : « nike vs adidas ».</li><li>Transactionnelle (agir) : « devis assurance ».</li><li>Locale : « boulangerie Auderghem ».</li></ul><small>Slides 42</small></article>
+<article class="card"><h3>Pilier 1 : sémantique</h3><ul><li>Short tail = gros volume. Long tail = faible volume, meilleure conversion.</li><li>Une page = une requête cible, placée dans URL, title, H1, début du texte et alt.</li><li>Title 60 caractères max, meta description 155 max, un seul H1.</li><li>E-E-A-T : expérience, expertise, autorité, fiabilité.</li><li>Maillage interne avec ancres descriptives.</li></ul><small>Slides 38 à 66</small></article>
+<article class="card"><h3>Pilier 2 : technique</h3><ul><li>robots.txt, sitemap.xml, navigation simple.</li><li>Mobile, HTTPS, vitesse.</li><li>Signaux essentiels : LCP (plus grand élément), FID (première interaction), CLS (décalages).</li></ul><small>Slides 71</small></article>
+<article class="card"><h3>Pilier 3 : popularité</h3><ul><li>Backlinks : qualité autant que quantité, vers une page précise.</li><li>Réseaux sociaux : pas d'effet direct des likes.</li><li>Local : fiche d'établissement, annuaires, avis.</li></ul><small>Slides 75 à 82</small></article>
+<article class="card"><h3>Audit en 5 étapes</h3><ul><li>Indexation (site:) et positions.</li><li>On-site. Puis off-site. Puis local.</li><li>Recommandations en objectifs SMART.</li><li>Outils : Search Console = performances et indexation, Analytics = trafic organique.</li></ul><small>Slides 84 à 90</small></article>
+</div>
+</section>
+<section id="m3" style="--c:#fb923c">
+<h2>3. GEO, pub IA &amp; inbound</h2>
+<div class="grid">
+<article class="card"><h3>GEO</h3><ul><li>SEO = être cliqué parmi 10 liens. GEO = être cité parmi 3 à 5 sources.</li><li>L'IA cherche, sélectionne, résume.</li><li>Piliers : trouvable, crédible, compréhensible.</li><li>Écrire : réponse dans les 2 premières phrases, chiffres, listes, FAQ, date.</li><li>Pas cité ? Diagnostic, technique, contenu, autorité, suivi mensuel.</li></ul><small>Slides 5 à 12</small></article>
+<article class="card"><h3>ChatGPT Ads</h3><ul><li>Compte → campagne → groupe d'annonces → annonce.</li><li>Objectifs : couverture, clics, conversion. Achat CPM ou CPC.</li><li>Ciblage par contexte de la conversation, pas de mots-clés.</li><li>Affichage sous la réponse, utilisateurs gratuits seulement.</li></ul><small>Slides 15 à 17</small></article>
+<article class="card"><h3>Inbound</h3><ul><li>Attirer → interagir → fidéliser. Popularisé par HubSpot.</li><li>Visiteur → lead (MQL, SQL) → opportunité → client → promoteur.</li><li>CTA → landing page → page de remerciement → CRM.</li><li>Lead magnet : contenu riche contre données.</li></ul><small>Slides 19 à 34</small></article>
+<article class="card"><h3>Parcours d'achat HubSpot</h3><ul><li>Prise de conscience : cerner le problème.</li><li>Considération : comparer les solutions.</li><li>Décision : choisir un prestataire.</li></ul><small>Slides 29 à 30</small></article>
+</div>
+</section>
+<section id="m4" style="--c:#f87171">
+<h2>4. SEA, display &amp; YouTube</h2>
+<div class="grid">
+<article class="card"><h3>Compte Google Ads</h3><ul><li>Compte : e-mail, facturation.</li><li>Campagne : objectif, réseau, budget, enchères, ciblage.</li><li>Groupe d'annonces : mots-clés.</li><li>Annonce : 15 titres et 4 descriptions fournis, 3 et 2 affichés.</li></ul><small>Slides 8 à 15</small></article>
+<article class="card"><h3>Enchères et qualité</h3><ul><li>Classement = score de qualité + enchère + extensions.</li><li>Score : CTR attendu, pertinence, page de destination.</li><li>Ad Grants (associations) : CTR 5 %, pas de mot-clé d'un seul mot, pas de display ni de vidéo.</li></ul><small>Slides 16 à 19</small></article>
+<article class="card"><h3>Formules à connaître</h3><ul><li>CTR = clics ÷ impressions.</li><li>CPM = coût ÷ impressions × 1 000.</li><li>CPC = coût ÷ clics. CPA = coût ÷ conversions.</li><li>ROAS = chiffre d'affaires ÷ dépenses pub.</li><li>Fréquence = impressions ÷ couverture.</li><li>Visibilité = pubs vues ÷ impressions. VCR = vidéos finies ÷ lancées.</li></ul><small>Slides 20, 33 à 34, 46</small></article>
+<article class="card"><h3>Objectif et mode d'achat</h3><ul><li>Notoriété → CPM.</li><li>Trafic → CPC.</li><li>Leads et ventes → CPA.</li></ul><small>Slides 29</small></article>
+<article class="card"><h3>Programmatique</h3><ul><li>Annonceur → DSP → ad exchange ← SSP ← éditeur.</li><li>Open auction = RTB ouvert. Private auction = sur invitation.</li><li>Preferred deal = priorité sans volume garanti. Garanti = volume et CPM fixés.</li><li>Ciblage : qui (audience), où (contexte), quand (horaire, capping).</li></ul><small>Slides 23 à 31</small></article>
+<article class="card"><h3>Campagnes Google et YouTube</h3><ul><li>Search : demande exprimée. PMax : toutes surfaces. Demand Gen : YouTube, Discover, Gmail.</li><li>Shopping : Merchant Center obligatoire.</li><li>Bumper 6 s, non désactivable 15 s, désactivable sans limite, Shorts moins de 60 s.</li><li>Vue YouTube : 30 s ou jusqu'à la fin.</li></ul><small>Slides 38 à 46</small></article>
+</div>
+</section>
+<section id="m5" style="--c:#c084fc">
+<h2>5. Social, e-mail &amp; budget</h2>
+<div class="grid">
+<article class="card"><h3>Publicité sur les réseaux sociaux</h3><ul><li>Notoriété → considération → conversion.</li><li>Achat aux enchères : CPM, CPC, CPV, CPA.</li><li>Formats : image, vidéo, carrousel, stories, reels, collection, formulaire de leads.</li><li>Forces : ciblage fin, natif, mobile, budget ajustable. Limites : saturation, RGPD, iOS 14.</li></ul><small>Notes de cours</small></article>
+<article class="card"><h3>Audiences Meta</h3><ul><li>Enregistrée : critères de profil et d'intérêts.</li><li>Personnalisée : visiteurs du site, fichier clients (retargeting).</li><li>Similaire : profils proches d'une audience source.</li><li>Moins de 18 ans dans l'UE : âge et localisation seulement.</li></ul><small>Cahier d'exercices (ex. 11)</small></article>
+<article class="card"><h3>E-mailing</h3><ul><li>Accueil : bienvenue, après l'inscription.</li><li>Développement : augmenter les achats.</li><li>Fidélisation : récompenser les clients actifs.</li><li>Réactivation : relancer les inactifs.</li><li>Mesures (hors slides) : ouverture, clic, réactivité, conversion, désabonnement.</li></ul><small>Cahier d'exercices (ex. 15)</small></article>
+<article class="card"><h3>Budgétisation</h3><ul><li>Agence : stratégie, création, mise au net, gestion de projet, en jours × taux.</li><li>Production : impression, tournage, photo.</li><li>Médias offline, digital et influence. Événements. Extras : droits, licences, traductions.</li><li>Réserve de 5 à 10 % du sous-total. Montants HTVA.</li><li>ONG : demander espaces gracieux et tarifs réduits.</li></ul><small>Cours de budget (briefing et modèle)</small></article>
+</div>
+</section>
+<section id="verifier" style="--c:#EFBF04">
+<h2>À vérifier dans les slides</h2>
+<ul style="margin-top:18px"><li>ROAS (module 4, slide 20) : l'exemple « 2500 € / 250 = 4/1 ou 400 % » contient une erreur de calcul. 2 500 ÷ 250 = 10, soit 1 000 %. La formule, elle, est juste.</li><li>SSP (module 4, slide 26) : le slide écrit « Server Side Platform ». Le terme usuel est Supply-Side Platform. Le rôle décrit, vendre pour les éditeurs, est correct.</li><li>FID (module 2, slide 71) : Google l'a remplacé par l'INP en mars 2024. Le cours cite encore le FID.</li><li>RGPD (module 1, slide 39) : le cours retient 4 cas de traitement. Le règlement en compte 6, avec la sauvegarde des intérêts vitaux et la mission d'intérêt public.</li><li>CTR YouTube (module 4, slide 46) : le slide le calcule sur les vues. Partout ailleurs, le CTR se calcule sur les impressions.</li><li>Demand Gen (module 4, slides 38 et 41) : le tableau n'indique pas le Réseau Display, alors que la fiche détaillée l'inclut.</li></ul>
+</section>
+</main>
+<footer>stucom · e-marketing &amp; budgétisation · fiches</footer>
+</body>
+</html>
