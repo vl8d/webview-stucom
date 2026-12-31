@@ -51,7 +51,7 @@
 
         root.innerHTML = buildLoadingScreen(cfg);
         global.AuthGate.onReady(user => {
-            if (!user) {
+            if (!user && !global.AuthGate.isOfflineGuest(user)) {
                 renderLoginScreen(cfg, root);
                 return;
             }
@@ -130,6 +130,8 @@
                     db.collection('examBlanc').doc(user.uid).collection('courses').doc(cfg.id)
                         .collection('flashcards').doc('stats').get()
                         .then(doc => {
+                            // Hors ligne, la progression locale fait foi.
+                            if (doc.metadata.fromCache) return;
                             if (doc.exists && doc.data().cards) {
                                 cardStats = doc.data().cards;
                                 localStorage.setItem(storageKey, JSON.stringify(cardStats));
@@ -306,7 +308,7 @@
                 <span>${escapeHtml(user.displayName || user.email || '')}</span>
                 <button type="button" id="logoutBtn">Se déconnecter</button>
             </div>
-        ` : '<span></span>';
+        ` : global.AuthGate ? '<div class="user-bar"><span>Hors ligne · scores gardés sur cet appareil</span></div>' : '<span></span>';
         return `
             <div class="container">
                 <header class="quiz-header">

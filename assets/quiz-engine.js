@@ -65,7 +65,7 @@
         root.innerHTML = buildLoadingScreen(cfg);
 
         global.AuthGate.onReady(user => {
-            if (!user) {
+            if (!user && !global.AuthGate.isOfflineGuest(user)) {
                 renderLoginScreen(cfg, root);
                 return;
             }
@@ -98,6 +98,7 @@
     function authErrorMessage(e) {
         const msgs = {
             'auth/popup-closed-by-user': "Fenêtre de connexion fermée avant la fin.",
+            'auth/network-request-failed': "Pas de réseau : connexion impossible pour l'instant.",
             'auth/popup-blocked': "Le navigateur a bloqué la fenêtre de connexion — autorise les popups pour ce site.",
             'auth/unauthorized-domain': "Ce domaine n'est pas encore autorisé pour la connexion Google (à configurer côté Firebase)."
         };
@@ -452,6 +453,8 @@
                 .limit(12)
                 .get()
                 .then(snap => {
+                    // Hors ligne, le cache Firestore peut être incomplet : l'historique local fait foi.
+                    if (snap.metadata.fromCache) return;
                     const serverHistory = [];
                     snap.forEach(doc => {
                         const d = doc.data();
@@ -592,7 +595,7 @@
                 <span>${user.displayName || user.email || ''}</span>
                 <button type="button" id="logoutBtn">Se déconnecter</button>
             </div>
-        ` : '<span></span>';
+        ` : global.AuthGate ? '<div class="user-bar"><span>Hors ligne · scores gardés sur cet appareil</span></div>' : '<span></span>';
         return `
             <div id="toastLayer"></div>
             <canvas id="confettiCanvas"></canvas>

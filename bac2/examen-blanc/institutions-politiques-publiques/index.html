@@ -7,14 +7,20 @@
     <meta name="description" content="Entraîne-toi sur 100 questions (5 niveaux) sur les institutions belges, le paysage politique et les politiques culturelles.">
     <link rel="icon" href="https://content.stucom.tech/isfsc/comb2/instutions-politiques-publiques/belgique.png" />
     <link rel="stylesheet" href="/assets/quiz-engine.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="stucom">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <script src="/assets/pwa.js" defer></script>
 </head>
 <body>
 
 <div id="quiz-app"></div>
 
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="/assets/vendor/firebase-app.js"></script>
+<script src="/assets/vendor/firebase-auth.js"></script>
+<script src="/assets/vendor/firebase-firestore.js"></script>
 <script src="/assets/auth.js"></script>
 <script src="/assets/quiz-engine.js"></script>
 <script>

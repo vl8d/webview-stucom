@@ -10,9 +10,9 @@
    données de mindmap ("maps").
 
    Chaque page qui utilise ce module doit d'abord charger, dans l'ordre :
-     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+     <script src="/assets/vendor/firebase-app.js"></script>
+     <script src="/assets/vendor/firebase-auth.js"></script>
+     <script src="/assets/vendor/firebase-firestore.js"></script>
      <script src="/assets/auth.js"></script>
    ============================================================ */
 
@@ -36,12 +36,22 @@
         catch (e) { app = firebase.initializeApp(firebaseConfig, 'examBlanc'); }
         auth = app.auth();
         db = app.firestore();
+        // Garde sur l'appareil les scores faits hors ligne et les envoie au retour
+        // du réseau. Échoue en navigation privée : on continue alors sans.
+        db.enablePersistence({ synchronizeTabs: true })
+            .catch(err => console.warn('Firestore sans stockage local :', err.code));
         auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
     }
 
     function onReady(callback) {
         ensureInit();
         auth.onAuthStateChanged(callback);
+    }
+
+    // Sans réseau, la connexion Google/Microsoft est impossible : on laisse
+    // s'entraîner sans compte, avec des scores gardés sur l'appareil.
+    function isOfflineGuest(user) {
+        return !user && navigator.onLine === false;
     }
 
     function signInGoogle() {
@@ -84,5 +94,5 @@
         return db.collection('examBlanc').doc(uid).collection('courses').doc(courseId).collection('scores');
     }
 
-    global.AuthGate = { onReady, signInGoogle, signInGoogleRedirect, signInMicrosoft, signOut, getDb, getAuth, scoresCollection };
+    global.AuthGate = { onReady, isOfflineGuest, signInGoogle, signInGoogleRedirect, signInMicrosoft, signOut, getDb, getAuth, scoresCollection };
 })(window);

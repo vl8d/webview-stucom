@@ -6,14 +6,21 @@
     <title>Vocabulaire Néerlandais — stucom</title>
     <meta name="description" content="Cartes flash et quiz de traduction pour le vocabulaire néerlandais.">
     <link rel="stylesheet" href="/assets/quiz-engine.css">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="stucom">
+    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <script src="/assets/pwa.js" defer></script>
 </head>
 <body>
 
 <div id="hub-app"></div>
 
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="/assets/vendor/firebase-app.js"></script>
+<script src="/assets/vendor/firebase-auth.js"></script>
+<script src="/assets/vendor/firebase-firestore.js"></script>
 <script src="/assets/auth.js"></script>
 <script src="/assets/quiz-engine.js"></script>
 <script>
@@ -76,11 +83,11 @@
                 <header class="quiz-header">
                     <div class="top-bar">
                         <a class="back-link" href="../index.html">← Tous les cours</a>
-                        <div class="user-bar">
+                        ${user ? `<div class="user-bar">
                             ${user.photoURL ? `<img src="${user.photoURL}" alt="">` : ''}
                             <span>${escapeHtml(user.displayName || user.email || '')}</span>
                             <button type="button" id="logoutBtn">Se déconnecter</button>
-                        </div>
+                        </div>` : '<div class="user-bar"><span>Hors ligne · scores gardés sur cet appareil</span></div>'}
                     </div>
                     <span class="quiz-icon">🇧🇪</span>
                     <h1 class="quiz-title"><span>Vocabulaire</span> Néerlandais</h1>
@@ -93,7 +100,7 @@
             </div>
         `;
 
-        document.getElementById('logoutBtn').addEventListener('click', () => {
+        if (user) document.getElementById('logoutBtn').addEventListener('click', () => {
             AuthGate.signOut().catch(() => {});
         });
 
@@ -112,7 +119,7 @@
 
     renderLoading();
     AuthGate.onReady(user => {
-        if (!user) { renderLogin(); return; }
+        if (!user && !AuthGate.isOfflineGuest(user)) { renderLogin(); return; }
         renderHub(user);
     });
 </script>

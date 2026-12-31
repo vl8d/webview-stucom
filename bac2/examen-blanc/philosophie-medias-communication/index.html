@@ -32,15 +32,22 @@
             #ficheLink { top: auto; bottom: 14px; right: 14px; }
         }
     </style>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="stucom">
+    <link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <script src="/assets/pwa.js" defer></script>
 </head>
 <body>
 
 <a id="ficheLink" href="fiches.html">📖 Fiches</a>
 <div id="quiz-app"></div>
 
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="/assets/vendor/firebase-app.js"></script>
+<script src="/assets/vendor/firebase-auth.js"></script>
+<script src="/assets/vendor/firebase-firestore.js"></script>
 <script src="/assets/auth.js"></script>
 <script src="/assets/quiz-engine.js"></script>
 <script>

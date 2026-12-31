@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>stucom</title>
 <meta name="description" content="Accès rapide aux outils stucom : mindmap, examens blancs, fiches de révision, notes de cours.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="/assets/fonts/fonts.css" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -43,6 +41,13 @@
     text-transform: uppercase;
     margin-top: .4rem;
   }
+
+  #pwaStatus { font-size: .68rem; color: var(--grey); margin-top: 1rem; min-height: 1.2em; }
+  #pwaInstall {
+    font: inherit; font-size: .72rem; color: var(--white); background: var(--mid);
+    border: 1px solid #444; border-radius: 3px; padding: .6rem 1rem; margin-top: .7rem; cursor: pointer;
+  }
+  #pwaInstall:hover { border-color: var(--white); }
 
   .years { width: 100%; max-width: 920px; }
   .year { margin-bottom: 2.6rem; }
@@ -118,12 +123,21 @@
     color: var(--grey);
   }
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="stucom">
+<link rel="icon" type="image/png" href="/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<script src="/assets/pwa.js" defer></script>
 </head>
 <body>
 
 <header>
   <div id="app-logo">stucom</div>
   <div id="app-sub">Choisis ton outil</div>
+  <div id="pwaStatus" role="status"></div>
+  <button type="button" id="pwaInstall" hidden>Installer l'app</button>
 </header>
 
 <main class="years">
